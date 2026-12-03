@@ -12,12 +12,32 @@
 #include <stddef.h>
 
 #define ASCE_OBS 55
+/* Episode-length contract of asce_orig_t. Default 60 (v0.1/v0.2 behaviour, byte-identical state layout).
+ * v0.3: compile with -DASCE_MAX_STEPS=N (N <= 120) for longer horizons (big15 = 90, big17 = 120 steps); the
+ * sparse table and coordinate keys then widen automatically so no cell key can alias (see ASCE_ORIG_*). */
+#ifndef ASCE_MAX_STEPS
 #define ASCE_MAX_STEPS 60
+#endif
+#if ASCE_MAX_STEPS < 1 || ASCE_MAX_STEPS > 120
+#error "ASCE_MAX_STEPS must be in 1..120"
+#endif
+/* Dead-reckoned coordinates start at ORIGIN and move <= MAX_STEPS cells, view radius 2: keys stay unique when
+ * ORIGIN - MAX_STEPS - 2 >= 0 and ORIGIN + MAX_STEPS + 2 < STRIDE. Distinct cells touched <= 25 + 5*MAX_STEPS. */
+#if ASCE_MAX_STEPS <= 61
+#define ASCE_ORIG_ORIGIN 64
+#define ASCE_ORIG_STRIDE 128
+#define ASCE_ORIG_SLOT_BITS 9
+#else
+#define ASCE_ORIG_ORIGIN 128
+#define ASCE_ORIG_STRIDE 256
+#define ASCE_ORIG_SLOT_BITS 10
+#endif
+#define ASCE_ORIG_SLOTS (1 << ASCE_ORIG_SLOT_BITS)
 
 /* ---------------- original algorithm, sparse table ---------------- */
 typedef struct { uint16_t key; uint8_t ws, wc, rs, rc, vis; } asce_cell_t;
 typedef struct {
-    asce_cell_t slot[512];
+    asce_cell_t slot[ASCE_ORIG_SLOTS];
     int y, x, t, noisy;
 } asce_orig_t;
 

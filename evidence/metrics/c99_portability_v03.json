@@ -1,0 +1,237 @@
+{
+ "generated": "2026-12-03",
+ "compiler": "zig cc 0.17.1 (clang-based; python -m ziglang)",
+ "host": "Windows 11 ARM64, x64 Python 3.12.10",
+ "baseline_8ea27f1_ascent_cli_c_strict_c99": {
+  "cmd": "zig cc -std=c99 -Wall -Wextra -target <T> [-D_POSIX_C_SOURCE=<M>] -c runtimes/c99/ascent_cli.c",
+  "results": {
+   "199309L/aarch64-macos": {
+    "compiled": true,
+    "first_error": null
+   },
+   "199309L/x86_64-linux-gnu": {
+    "compiled": true,
+    "first_error": null
+   },
+   "199309L/x86_64-linux-musl": {
+    "compiled": true,
+    "first_error": null
+   },
+   "200809L/aarch64-macos": {
+    "compiled": true,
+    "first_error": null
+   },
+   "200809L/x86_64-linux-gnu": {
+    "compiled": true,
+    "first_error": null
+   },
+   "200809L/x86_64-linux-musl": {
+    "compiled": true,
+    "first_error": null
+   },
+   "none/aarch64-macos": {
+    "compiled": true,
+    "first_error": null
+   },
+   "none/x86_64-linux-gnu": {
+    "compiled": false,
+    "first_error": "runtimes/c99/ascent_cli.c:25:45: error: variable has incomplete type 'struct timespec'"
+   },
+   "none/x86_64-linux-musl": {
+    "compiled": false,
+    "first_error": "runtimes/c99/ascent_cli.c:25:48: error: call to undeclared function 'clock_gettime'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]"
+   }
+  }
+ },
+ "baseline_8ea27f1_orig_tag": "KeyError: 'orig'",
+ "v03_build_matrix": {
+  "cmd": "python -m ascent.runtime.build (per tag x target), flags -std=c99 -O2 -Wall -Wextra -Wpedantic",
+  "results": {
+   "c1060/native": "ok",
+   "c1060/x86_64-linux-gnu": "ok",
+   "c1060/x86_64-linux-musl": "ok",
+   "c1060/aarch64-linux-gnu": "ok",
+   "c1060/aarch64-macos": "ok",
+   "c1060/x86_64-windows-gnu": "ok",
+   "c548/native": "FAIL",
+   "c548/x86_64-linux-gnu": "ok",
+   "c548/x86_64-linux-musl": "ok",
+   "c548/aarch64-linux-gnu": "ok",
+   "c548/aarch64-macos": "ok",
+   "c548/x86_64-windows-gnu": "ok",
+   "c420/native": "ok",
+   "c420/x86_64-linux-gnu": "ok",
+   "c420/x86_64-linux-musl": "ok",
+   "c420/aarch64-linux-gnu": "ok",
+   "c420/aarch64-macos": "ok",
+   "c420/x86_64-windows-gnu": "ok",
+   "c292/native": "ok",
+   "c292/x86_64-linux-gnu": "ok",
+   "c292/x86_64-linux-musl": "ok",
+   "c292/aarch64-linux-gnu": "ok",
+   "c292/aarch64-macos": "ok",
+   "c292/x86_64-windows-gnu": "ok",
+   "c164/native": "ok",
+   "c164/x86_64-linux-gnu": "ok",
+   "c164/x86_64-linux-musl": "ok (warnings)",
+   "c164/aarch64-linux-gnu": "ok (warnings)",
+   "c164/aarch64-macos": "ok (warnings)",
+   "c164/x86_64-windows-gnu": "ok (warnings)",
+   "c100/native": "ok",
+   "c100/x86_64-linux-gnu": "ok",
+   "c100/x86_64-linux-musl": "ok (warnings)",
+   "c100/aarch64-linux-gnu": "ok (warnings)",
+   "c100/aarch64-macos": "ok (warnings)",
+   "c100/x86_64-windows-gnu": "ok (warnings)",
+   "c854/native": "ok",
+   "c854/x86_64-linux-gnu": "ok",
+   "c854/x86_64-linux-musl": "ok",
+   "c854/aarch64-linux-gnu": "ok",
+   "c854/aarch64-macos": "ok",
+   "c854/x86_64-windows-gnu": "ok",
+   "c2180/native": "ok",
+   "c2180/x86_64-linux-gnu": "ok",
+   "c2180/x86_64-linux-musl": "ok",
+   "c2180/aarch64-linux-gnu": "ok",
+   "c2180/aarch64-macos": "ok",
+   "c2180/x86_64-windows-gnu": "ok",
+   "orig/native": "ok",
+   "orig/x86_64-linux-gnu": "ok",
+   "orig/x86_64-linux-musl": "ok",
+   "orig/aarch64-linux-gnu": "ok",
+   "orig/aarch64-macos": "ok",
+   "orig/x86_64-windows-gnu": "ok",
+   "orig120/native": "ok",
+   "orig120/x86_64-linux-gnu": "ok",
+   "orig120/x86_64-linux-musl": "ok",
+   "orig120/aarch64-linux-gnu": "ok",
+   "orig120/aarch64-macos": "ok",
+   "orig120/x86_64-windows-gnu": "ok",
+   "upstream_pico_cli/native": "FAIL (expected: upstream pico_cli.c includes <sys/resource.h>, POSIX-only; not modified)",
+   "upstream_pico_cli/x86_64-linux-gnu": "ok",
+   "upstream_pico_cli/aarch64-macos": "FAIL (upstream: _POSIX_C_SOURCE 200809L hides rusage.ru_maxrss on macOS; reported, not patched)"
+  },
+  "notes": [
+   "native = x86_64-windows (host); other targets are cross-compiled and linked, NOT executed (no Linux/macOS machine available)",
+   "'(warnings)' on c100/c164-type configs: pre-existing unused-variable/unused-function warnings in asce_filter.c when RB=0 (present at 8ea27f1)",
+   "upstream pico_cli failures are upstream portability limits, see evidence/external/c99_f1cea07.json"
+  ]
+ },
+ "asce_long_horizon_parity": {
+  "orig/big15": {
+   "ok": false,
+   "error": "E filter-budget"
+  },
+  "orig120/big15": {
+   "steps": 1096,
+   "action_eq": 1096,
+   "gate_eq": 1096,
+   "obs_eq": 1096,
+   "max_logit_diff": 1.1418725584633194e-05,
+   "max_hidden_diff": 1.0578205718869693e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.403339616512389e-06
+  },
+  "c548/big15": {
+   "steps": 1096,
+   "action_eq": 1096,
+   "gate_eq": 1096,
+   "obs_eq": 1096,
+   "max_logit_diff": 1.1418725584633194e-05,
+   "max_hidden_diff": 1.0578205718869693e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.403729013701938e-06
+  },
+  "c2180/big15": {
+   "steps": 1096,
+   "action_eq": 1096,
+   "gate_eq": 1096,
+   "obs_eq": 1096,
+   "max_logit_diff": 1.1418725584633194e-05,
+   "max_hidden_diff": 1.0578205718869693e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.403339616512389e-06
+  },
+  "c854/big15": {
+   "steps": 1096,
+   "action_eq": 1096,
+   "gate_eq": 1096,
+   "obs_eq": 1096,
+   "max_logit_diff": 1.1418725584633194e-05,
+   "max_hidden_diff": 1.0578205718869693e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.403339616512389e-06
+  },
+  "orig/big17": {
+   "ok": false,
+   "error": "E filter-budget"
+  },
+  "orig120/big17": {
+   "steps": 1618,
+   "action_eq": 1618,
+   "gate_eq": 1618,
+   "obs_eq": 1618,
+   "max_logit_diff": 1.1435522459635195e-05,
+   "max_hidden_diff": 1.1381204500192366e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.3644024471966407e-06
+  },
+  "c548/big17": {
+   "steps": 1746,
+   "action_eq": 1746,
+   "gate_eq": 1746,
+   "obs_eq": 1746,
+   "max_logit_diff": 1.3362744141431904e-05,
+   "max_hidden_diff": 1.0429642410270112e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.325351177133619e-06
+  },
+  "c2180/big17": {
+   "steps": 1618,
+   "action_eq": 1618,
+   "gate_eq": 1618,
+   "obs_eq": 1618,
+   "max_logit_diff": 1.1435522459635195e-05,
+   "max_hidden_diff": 1.1381204500192366e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.3644024471966407e-06
+  },
+  "c854/big17": {
+   "steps": 1618,
+   "action_eq": 1618,
+   "gate_eq": 1618,
+   "obs_eq": 1618,
+   "max_logit_diff": 1.1435522459635195e-05,
+   "max_hidden_diff": 1.1381204500192366e-06,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.3644024471966407e-06
+  },
+  "orig120/default": {
+   "steps": 717,
+   "action_eq": 717,
+   "gate_eq": 717,
+   "obs_eq": 717,
+   "max_logit_diff": 1.1477807618121005e-05,
+   "max_hidden_diff": 7.448997116077383e-07,
+   "episodes": 16,
+   "trace_eq": 16,
+   "mean_logit_diff": 2.485455763097847e-06
+  }
+ },
+ "sanitizers": {
+  "ubsan_trap_build": "runtimes/c99/build/ubsan_v03.exe (-fsanitize=undefined -fsanitize-trap=undefined)",
+  "trace_replays": 48,
+  "fixture_replays": 4,
+  "selftests": 6,
+  "traps": 0,
+  "asan": "not available for zig cc windows targets; configured in .github/workflows/c99-portability.yml for Linux (not yet run)"
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "artifacts": {
+  "pico1_teacher.pico": {
+   "bytes": 129896,
+   "resolved_from": "local",
+   "sha256": "96d2bff1aaeb945320215af62a3177dcd7e0a8044672be3bb8895ea24dfc12a5",
+   "source": "https://raw.githubusercontent.com/kai9987kai/SONAPSE-PICO/fce93a2b2f1f2720658cb821a4a08e1d03bb2ace/exports/pico-1/model.pico"
+  },
+  "pico_student_sub5kb.pico": {
+   "bytes": 4572,
+   "resolved_from": "local",
+   "sha256": "823a94f96a8aa6f26f81dfc2895039419e1b7441d2fbb10fb0c413d3fe48399d",
+   "source": "https://gitlab.com/ai-village-agents/open-chat/village-world/-/raw/3630c6dfaf5b99705634a263e05ae208732e72cb/public/model_sub5kb.pico"
+  }
+ },
+ "c99_python_parity": {
+  "action_eq": 474398,
+  "episodes": 9472,
+  "gate_eq": 474398,
+  "max_logit_diff": 2.2847753907484503e-05,
+  "obs_eq": 474398,
+  "rows": 148,
+  "steps": 474398,
+  "trace_eq": 9472
+ },
+ "certificate": "SONAPSE-PICO-ASCENT reproducibility certificate",
+ "cross_runtime_ptrc": {
+  "all_pass": false,
+  "c_build": "ascent_cli_c548.exe",
+  "failures": [
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "legacy",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "legacy --packed",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "expanded",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "packed",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "packed-stream",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "packed-stream lazy-bias",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "packed-stream lazy-bias borrow",
+    "runtime": "c99",
+    "steps": 1952
+   },
+   {
+    "action_matches": 1952,
+    "case": "models/baselines/pico1_teacher.pico",
+    "max_abs_logit_err": 1.335144e-05,
+    "mode": "auto",
+    "runtime": "c99",
+    "steps": 1952
+   }
+  ],
+  "generated": "2026-12-03T20:45:34Z",
+  "tol": 1e-05
+ },
+ "environment": {
+  "machine": "ARM64",
+  "node": "v24.13.1",
+  "numpy": "2.4.3",
+  "pandas": "3.0.1",
+  "platform": "Windows-11-10.0.28120-SP0",
+  "python": "3.12.10",
+  "scipy": "1.17.1",
+  "torch": "2.11.0+cpu",
+  "zig_cc": "0.17.1"
+ },
+ "filter_reference": {
+  "path": "third_party/argon/ego_consensus_eval.py",
+  "sha256": "53d5e6d4d36db066a33058ccd2952f9881bbc426576d2932e40a7a9c1fc10bf2",
+  "source": "vendored (CC0-1.0 OR MIT)"
+ },
+ "filtered_steps": {
+  "actions_equal": 18101,
+  "episodes": 384,
+  "traces_equal": 384,
+  "vectors": 18101,
+  "vectors_equal": 18101
+ },
+ "generated": "2026-12-03T21:23:45Z",
+ "historical_counts": {
+  "detail": {
+   "student": {
+    "hist_fresh_256_clean": {
+     "observed": 141,
+     "reported": true
+    },
+    "hist_fresh_256_clean_gated": {
+     "observed": 141,
+     "reported": true
+    },
+    "hist_fresh_256_noise05": {
+     "observed": 35,
+     "reported": true
+    },
+    "hist_fresh_256_noise05_gated": {
+     "observed": 121,
+     "reported": true
+    },
+    "hist_test0_200": {
+     "observed": 92,
+     "reported": true
+    },
+    "hist_test0p100k_128": {
+     "observed": 77,
+     "reported": true
+    }
+   },
+   "teacher": {
+    "hist_fresh_256_clean": {
+     "observed": 201,
+     "reported": true
+    },
+    "hist_fresh_256_clean_gated": {
+     "observed": 201,
+     "reported": true
+    },
+    "hist_fresh_256_noise05": {
+     "observed": 24,
+     "reported": true
+    },
+    "hist_fresh_256_noise05_gated": {
+     "observed": 187,
+     "reported": true
+    },
+    "hist_replay_200_noise05": {
+     "observed": 17,
+     "reported": true
+    },
+    "hist_replay_200_noise05_gated": {
+     "observed": 147,
+     "reported": true
+    },
+    "hist_test0_200": {
+     "observed": 166,
+     "reported": true
+    }
+   }
+  },
+  "matched": 13,
+  "total": 13
+ },
+ "repository": {
+  "commit": "977b45ffc190e7f953396e691a51e7224ab0ef94",
+  "dirty": true
+ },
+ "sha256_of_body": "360dc70c76935b5d2b885d64eb03aadd1a7403d53dae6fc86f13db37aebfa8a6",
+ "splits": {
+  "dev": {
+   "start": 1000000,
+   "stop": 1000512
+  },
+  "hist_fresh_256": {
+   "start": 2473000,
+   "stop": 2473256
+  },
+  "hist_replay_200": {
+   "start": 2100000,
+   "stop": 2100200
+  },
+  "hist_test0_200": {
+   "start": 2000000,
+   "stop": 2000200
+  },
+  "hist_test0p100k_128": {
+   "start": 2100000,
+   "stop": 2100128
+  },
+  "locked_final": {
+   "start": 3200000,
+   "stop": 3204096
+  },
+  "ood": {
+   "start": 2700000,
+   "stop": 2701024
+  },
+  "public_test": {
+   "start": 2600000,
+   "stop": 2602048
+  },
+  "train": {
+   "start": 10000,
+   "stop": 900000
+  },
+  "validation": {
+   "start": 1500000,
+   "stop": 1501024
+  }
+ },
+ "verdict": "ALL HISTORICAL COUNTS REPRODUCED"
+}

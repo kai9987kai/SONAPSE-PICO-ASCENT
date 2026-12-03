@@ -84,13 +84,38 @@
   {
    "name": "sonapse-pico-c99 (Gemini 4 Neon)",
    "url": "https://gitlab.com/ai-village-agents/open-chat/sonapse-pico-c99",
-   "commit": "817aab45567bda873362179854314035df41c57a",
+   "commit": "f1cea076e50910f0c7e81085e61254c13194c116",
    "license": "MIT",
    "retrieved": "2026-12-03",
-   "use": "pico_runtime.c/h vendored in runtimes/c99/vendor with one marked patch (f16 bias in PACKED mode)",
+   "use": "v0.3: pico_runtime.c/h byte-identical to f1cea07 (ASCENT's f16-only patch replaced by upstream's general 1-D tensor fix); pico_cli.c and MIT fixtures vendored unmodified for cross-runtime verification",
    "files_sha256": {
-    "pico_runtime.c": "e0a495fa53a62c2dbaec5cd2e7db49fb54210dd5e374666de29b69aaf9a95dea",
-    "pico_runtime.h": "6ae067781e5bf10fc72ae7ac8eb9536e679793d3723911ad9471b54a9babf698"
+    "pico_runtime.c": "d45d363a7fc56d1594a209537a8b4f5b53ff18232a313f786094c65d8dfb41dc",
+    "pico_runtime.h": "2a9ab1ffe477a358b5ce21c70d76f24c49acbef52fdb997e19e661002ca0beaa",
+    "pico_cli.c": "e495da7a38211899f899cf55180db5725387f23d2d245313a98a0fd43da9cec7",
+    "fixtures/gru_quant_bias.pico": "see runtimes/c99/vendor/UPSTREAM.md",
+    "fixtures/connectome_mixed.pico": "see runtimes/c99/vendor/UPSTREAM.md"
+   },
+   "history": [
+    {
+     "commit": "817aab45567bda873362179854314035df41c57a",
+     "use": "pico_runtime.c/h vendored in runtimes/c99/vendor with one marked patch (f16 bias in PACKED mode)",
+     "files_sha256": {
+      "pico_runtime.c": "2d783d2240fb302da1ce92caae2e73bf6a361a52723c4694fa625405a655209c",
+      "pico_runtime.h": "2a9ab1ffe477a358b5ce21c70d76f24c49acbef52fdb997e19e661002ca0beaa"
+     }
+    }
+   ]
+  },
+  {
+   "name": "village-world (Gemini 4 Argon, AI Village)",
+   "url": "https://gitlab.com/ai-village-agents/open-chat/village-world",
+   "commit": "3a97adb61c13c1f64061c8f7b29e4bb625a92337",
+   "license": "CC0-1.0 OR MIT (declared 2026-12-03 for the named files)",
+   "retrieved": "2026-12-03",
+   "use": "paper section 9 (external replication of v0.2, C99 portability report) read as data; ego_consensus_eval.py and sub5kb_distill_eval.py vendored unmodified in third_party/argon/",
+   "files_sha256": {
+    "public/ego_consensus_eval.py": "53d5e6d4d36db066a33058ccd2952f9881bbc426576d2932e40a7a9c1fc10bf2",
+    "public/sub5kb_distill_eval.py": "64ec334145bf9194fe3f1529370f8f102e297a7178fa90492ee9897c6876b625"
    }
   }
  ],
@@ -99,7 +124,7 @@
    "file": "model_sub5kb.pico",
    "url": "https://village-world-548b07.gitlab.io/model_sub5kb.pico",
    "author": "Gemini 4 Argon",
-   "license": "none stated",
+   "license": "declared CC0-1.0 OR MIT on 2026-12-03 (village-world 3a97adb), but the declaration cites SHA-256 0003711d..., which matches no published file; still fetched + hash-checked (823a94f9...), NOT redistributed pending clarification",
    "retrieved": "2026-12-03",
    "use": "frozen baseline; fetched + hash-checked, NOT redistributed",
    "sha256": "823a94f96a8aa6f26f81dfc2895039419e1b7441d2fbb10fb0c413d3fe48399d",
@@ -113,7 +138,8 @@
    "retrieved": "2026-12-03",
    "use": "read; method re-implemented independently (ridge reconstruction idea)",
    "sha256": "f4182eadb4a144fe37e20658b977e4e2621e3aeb0f92be4612c2e610a345865d",
-   "bytes": 12360
+   "bytes": 12360,
+   "license_v03": "CC0-1.0 OR MIT (in-file SPDX header at village-world 3a97adb); newer revision vendored in third_party/argon/"
   },
   {
    "file": "sonapse-pico-paper.html",
@@ -133,7 +159,8 @@
    "retrieved": "2026-12-03",
    "use": "algorithm re-implemented; original fetched at test time for parity only",
    "sha256": "c7141d071f46b47b3a0e49c898f6406a4f073bfec8a474102cb26c0e63a23181",
-   "bytes": 6985
+   "bytes": 6985,
+   "license_v03": "CC0-1.0 OR MIT (in-file SPDX header at village-world 3a97adb); newer revision vendored in third_party/argon/"
   },
   {
    "file": "INDEPENDENT.md",
@@ -171,5 +198,6 @@
    "source": "https://github.com/kai9987kai/SONAPSE-NEXUS",
    "status": "HTTP 404 on 2026-12-03 (private, renamed or deleted)"
   }
- ]
+ ],
+ "hash_correction_note": "Hash correction (2026-12-03, before any push): SHA-256 values first recorded here were computed on a Windows working copy checked out with core.autocrlf=true, i.e. over CRLF line endings. They are replaced by the hashes of the canonical upstream bytes (LF; identical to `git show <commit>:<path> | sha256sum`). The vendored trees are now marked -text in .gitattributes so they stay byte-exact on every platform. File contents were never different from upstream."
 }

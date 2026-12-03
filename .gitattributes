@@ -2,3 +2,7 @@
 *.pico binary
 *.parquet binary
 *.exe binary
+
+# vendored third-party files are kept byte-exact (their SHA-256 is pinned against upstream)
+runtimes/c99/vendor/** -text
+third_party/** -text

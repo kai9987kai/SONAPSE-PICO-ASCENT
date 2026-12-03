@@ -50,7 +50,7 @@ class CAgent:
         self.p.wait(timeout=10)
 
 
-def verify(model, exe, filt_py, filt_c, seeds, noise, packed=True):
+def verify(model, exe, filt_py, filt_c, seeds, noise, packed=True, variant="default"):
     _, T = pico.load(model)
     ref = GRUAgent(T)
     c = CAgent(exe, model, packed, filt_c)
@@ -58,7 +58,11 @@ def verify(model, exe, filt_py, filt_c, seeds, noise, packed=True):
           "episodes": 0, "trace_eq": 0, "mean_logit_diff": 0.0}
     sum_ld = 0.0
     for s in seeds:
-        env = GridWorld(int(s), noise=noise)
+        if variant == "default":
+            env = GridWorld(int(s), noise=noise)
+        else:  # v0.3: other worlds (e.g. big15/big17 long-horizon parity); default path unchanged
+            from ..rollout import make_envs
+            env = make_envs([int(s)], variant, noise)[0]
         ref.reset(1)
         if filt_py is not None:
             filt_py.reset(1)

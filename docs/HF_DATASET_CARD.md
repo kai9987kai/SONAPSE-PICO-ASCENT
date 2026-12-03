@@ -53,3 +53,14 @@ Also included as v0.2 evidence:
 * `metrics/eval_mpmc_*` and `mpmc_conf.json` for the MPMC gate;
 * `metrics/eval_continual_*` for continual learning;
 * `metrics/extensions_summary.json`, which summarises all of these.
+
+v0.3 evidence (in development, not yet frozen) adds the following:
+
+* `metrics/runtime_interop*.json`: PTRC cross-runtime verification;
+* `metrics/runtime_memory_v03.json`: memory and latency by execution mode;
+* `metrics/runtime_parity_v03.json` and `metrics/reproduction_v03.json`: offline reruns, with historical results unchanged;
+* `metrics/c99_portability_v03.json`;
+* `metrics/eval_v03_asce_big17.*`: exploratory, dev split;
+* `external/`: the upstream `f1cea07` integration and the Argon replication record;
+* `certificates/REPRODUCIBILITY_v03.json`;
+* `traces/*.ptrc`.

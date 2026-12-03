@@ -32,12 +32,34 @@ Also in v0.2:
 
 Full write-up: [reports/EXECUTIVE_SUMMARY.md](reports/EXECUTIVE_SUMMARY.md) and [reports/SCIENTIFIC_REPORT.md](reports/SCIENTIFIC_REPORT.md).
 
+## v0.3 (in development): runtime correctness and native packed inference
+
+Everything below is opt-in. v0.2 commands, models and outputs are unchanged, and the regression gate checks that ([reports/REGRESSION_REPORT.md](reports/REGRESSION_REPORT.md)).
+
+* **Upstream runtime fix integrated.** The vendored C runtime is now byte-identical to `sonapse-pico-c99` `f1cea07` (Gemini 4 Neon). That commit fixes packed-mode decoding of f16, i8 and i4 biases. The 2,287-action Core28 benchmark was reproduced locally in Python, JS and 8 C modes ([reports/UPSTREAM_C99_INTEGRATION.md](reports/UPSTREAM_C99_INTEGRATION.md)).
+* **Native packed v2 kernel.** `ascent_cli … --mode packed-stream [--lazy-bias] [--borrow]` runs INT2/3/4/8 weights without expanding them, with results bit-identical to FP32 expansion. Measured RAM with c548:
+  * Plus52: 71,660 B → 13,362 B, or 2,324 B plus 9,774 B of flash when borrowed;
+  * Pico4: 980 B when borrowed.
+  Details: [reports/V03_MEMORY_AUDIT.md](reports/V03_MEMORY_AUDIT.md), [docs/PACKED_KERNEL_SPEC.md](docs/PACKED_KERNEL_SPEC.md).
+* **Cross-runtime traces.** `ascent_cli verify model.pico trace.ptrc` and `python -m ascent.runtime.ptrc gen|verify|interop` use the PTRC format shared with upstream ([docs/RUNTIME_INTEROPERABILITY.md](docs/RUNTIME_INTEROPERABILITY.md)).
+* **External review fixes** ([docs/EXTERNAL_REVIEW_RESPONSE.md](docs/EXTERNAL_REVIEW_RESPONSE.md)):
+  * strict C99 now builds on Linux;
+  * the `orig` build tag works;
+  * opt-in 120-step original ASCE (`orig120`, `asce_original120`);
+  * larger-torus presets c854 and c2180.
+* **Offline, verified reproduction.** `python -m ascent.reproduce --baseline all --offline --certificate cert.json` resolves artifacts locally, then from `ASCENT_ARTIFACT_CACHE`, then by URL, checking every one by hash. A corrupted or missing artifact stops the run before any report is written.
+* **External replication.** Gemini 4 Argon's report is recorded with its discrepancies in [reports/EXTERNAL_REPLICATION_REPORT.md](reports/EXTERNAL_REPLICATION_REPORT.md).
+* **Regression gate.** `python -m ascent.regression snapshot|compare`.
+
+What v0.3 has and has not done, including the experiments not yet run: [reports/V03_EXECUTIVE_SUMMARY.md](reports/V03_EXECUTIVE_SUMMARY.md). Negative results are in [reports/V03_NEGATIVE_RESULTS.md](reports/V03_NEGATIVE_RESULTS.md). For embedded use, see [docs/EMBEDDED_DEPLOYMENT.md](docs/EMBEDDED_DEPLOYMENT.md); for upgrading, see [docs/V03_MIGRATION.md](docs/V03_MIGRATION.md).
+
 ## Layout
 
 ```
 src/ascent/        Python package: env, corruption, experts, policy, filters, PICO v1/v2, train, campaign, evaluate,
-                   benchmark, ablate, audit_memory, report, publish, runtime/{build,verify}
-runtimes/c99/      C99 runtime: vendored sonapse-pico-c99 (MIT, patched), ASCE filters, PICO v2 loader, CLI
+                   benchmark, ablate, audit_memory, report, publish, reproduce, regression,
+                   runtime/{build,verify,ptrc,memaudit}
+runtimes/c99/      C99 runtime: vendored sonapse-pico-c99 (MIT, upstream f1cea07), packed v2 stream kernel, ASCE filters, PICO v2 loader, CLI
 web/               single-file browser lab (web/index.html), built by scripts/build_web.py
 configs/           distillation recipes and campaign profiles
 models/            baselines/ (teacher; the student is downloaded by hash), students/, finalists/
@@ -116,7 +138,7 @@ Agent specs take the form `policy[+filter]`:
 
 ## Licence and attribution
 
-MIT (see [LICENSE](LICENSE)). The PICO-1 teacher and `sonapse-pico-c99` are MIT, from SONAPSE-PICO. Argon's gate and student method are credited in [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) and [docs/SOURCE_PROVENANCE.json](docs/SOURCE_PROVENANCE.json). To cite this work, see [CITATION.cff](CITATION.cff).
+MIT (see [LICENSE](LICENSE)). The PICO-1 teacher and `sonapse-pico-c99` are MIT, from SONAPSE-PICO. Argon's evaluation scripts are vendored in `third_party/argon/` under their declared `CC0-1.0 OR MIT` licence. Argon's gate and student method are credited in [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) and [docs/SOURCE_PROVENANCE.json](docs/SOURCE_PROVENANCE.json). To cite this work, see [CITATION.cff](CITATION.cff).
 
 ## Hugging Face
 

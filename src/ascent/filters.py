@@ -30,13 +30,24 @@ def _last_action(x):
 
 
 class OriginalGate:
+    """horizon=60 is the v0.1/v0.2 filter (128-cell scratch grid, origin 64; C: 512-slot table, 4,112 B).
+    horizon=120 (v0.3, `asce_original120`) widens the grid to 256 with origin 128, matching the C `orig120` build
+    (1,024-slot table). Results are identical whenever an episode fits both; past the horizon both raise."""
     name = "asce_original"
     state_bytes = 4112  # sizeof(Filter) of the sparse C port (measured by runtimes/c99, see MEMORY_AUDIT)
 
+    def __init__(self, horizon=60):
+        if horizon not in (60, 120):
+            raise ValueError("OriginalGate horizon must be 60 or 120")
+        self.horizon = horizon
+        if horizon == 120:
+            self.name, self.state_bytes = "asce_original120", 8208  # 1,024 x 8 B slots + 16 B (C sizeof)
+
     def reset(self, batch=1):
         self.B = batch
-        G = 128
-        self.pos = np.full((batch, 2), 64, np.int64)
+        G = 128 if self.horizon == 60 else 256
+        self.G, self.t = G, np.zeros(batch, np.int64)
+        self.pos = np.full((batch, 2), G // 2, np.int64)
         self.ws = np.zeros((batch, G, G), np.float32)
         self.wc = np.zeros((batch, G, G), np.float32)
         self.rs = np.zeros((batch, G, G), np.float32)
@@ -46,6 +57,10 @@ class OriginalGate:
         self.corrections = np.zeros(batch, int)
 
     def filter_one(self, b, x):
+        self.t[b] += 1
+        if self.t[b] > self.horizon:
+            raise RuntimeError(f"{self.name}: episode longer than its {self.horizon}-step contract "
+                               "(use asce_original120 / C build tag orig120)")
         o = x[:50].reshape(2, W, W)
         a = _last_action(x)
         if a >= 0:
@@ -214,6 +229,10 @@ COMPACT_PRESETS = {
     "asce_c292": (16, 2, 2),
     "asce_c164": (16, 2, 0),
     "asce_c100": (16, 1, 0),
+    # v0.3 large-world presets (additive): a torus of side T cannot alias two cells whose dead-reckoned offsets
+    # differ by less than T, so T >= world side removes wrap-around aliasing (13x13 default fits T=16).
+    "asce_c854": (20, 4, 4),
+    "asce_c2180": (32, 4, 4),
 }
 
 
@@ -222,6 +241,8 @@ def make_filter(name: str | None):
         return None
     if name == "asce_original":
         return OriginalGate()
+    if name == "asce_original120":
+        return OriginalGate(120)
     if name in COMPACT_PRESETS:
         T, wb, rb = COMPACT_PRESETS[name]
         return CompactGate(T, wb, rb, name=name)
