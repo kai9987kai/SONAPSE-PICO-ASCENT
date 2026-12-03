@@ -138,8 +138,10 @@
     for (const [name, v, c] of parts) { if (!v) continue;
       const d = document.createElement("div"); d.className = "seg " + c; d.style.left = `${100 * x / scale}%`; d.style.width = `${100 * v / scale}%`;
       d.title = `${name}: ${v.toLocaleString()} B`; el.appendChild(d); x += v; }
-    for (const [lim, lab] of [[5000, "5,000 B model budget"], [8192, "8,192 B complete-agent budget"]]) {
-      if (lim > scale) continue; const t = document.createElement("div"); t.className = "lim" + (lim / scale > 0.6 ? " r" : ""); t.style.left = `${100 * lim / scale}%`; t.dataset.l = lab; el.appendChild(t); }
+    // one label above the ruler, one below, so they never collide whatever the width or scale
+    [[5000, "5,000 B model budget", ""], [8192, "8,192 B complete-agent budget", " below"]].forEach(([lim, lab, row]) => {
+      if (lim > scale) return; const t = document.createElement("div");
+      t.className = "lim" + row + (lim / scale > 0.5 ? " r" : ""); t.style.left = `${100 * lim / scale}%`; t.dataset.l = lab; el.appendChild(t); });
     $("#rulerText").innerHTML = parts.filter((p) => p[1]).map(([n, v, c]) => `<span class="k ${c}"></span>${n} <b>${v.toLocaleString()} B</b>`).join("") +
       `<span class="sum">declared agent data ${total.toLocaleString()} B · ${m.params.toLocaleString()} parameters · ${m.format} · SHA-256 ${m.sha256.slice(0, 12)}…</span>`;
     $("#rulerNote").textContent = scale > 9000 ? "Scale stretched to fit this agent." : "Excludes code, descriptors, stack and I/O (see the memory audit).";
