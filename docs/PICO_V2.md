@@ -27,4 +27,5 @@ end-8  8     first 8 bytes of SHA-256(all preceding bytes)
 * **Deterministic.** The same tensors and codes always give the same bytes.
 * **Rejected inputs:** wrong magic, version, kind, flags, count, shape, truncated payload, trailing bytes or checksum mismatch.
 * **Mixed precision** is per tensor (for example `w_ih` 3-bit, `head_w` 4-bit, biases f16).
-* **No packed C execution yet.** The C loader dequantises v2 to FP32 at load, so v2 weight RAM is 4 B per parameter. This is reported as such in the memory audit.
+* **v0.2 note: no packed C execution.** The v0.2 C loader dequantises v2 to FP32 at load, so v2 weight RAM is 4 B per parameter. This is still the default (`--mode legacy`).
+* **v0.3: packed C execution.** `runtimes/c99/ascent_stream.c` (`--mode packed-stream`) executes v2 codes directly from the container. The bias cache is optional, and the image can be borrowed (flash-resident). Results are bit-identical to the FP32 path. See `docs/PACKED_KERNEL_SPEC.md` and `reports/V03_MEMORY_AUDIT.md`.

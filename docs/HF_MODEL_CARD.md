@@ -57,11 +57,14 @@ agent.reset(1); action = agent.step(obs[None, :])   # obs: (55,) float32 in {0,1
 
 Browser: download `lab/index.html` and open it locally. It is a single file, works offline, and runs every finalist with the sensory gates.
 
-C99: build `runtimes/c99` (`python -m ascent.runtime.build`), then `ascent_cli info|run|bench|sizes|selftest <model>`.
+C99: build `runtimes/c99` (`python -m ascent.runtime.build`), then `ascent_cli info|run|bench|sizes|selftest <model>`. Since v0.3 (in development):
+* `ascent_cli verify <model> <trace.ptrc>` checks a cross-runtime trace.
+* `--mode packed-stream [--lazy-bias] [--borrow]` runs v2 models without FP32 expansion. For example, Plus52 uses 13,362 B of RAM with c548, compared with 71,660 B expanded.
+* The vendored runtime is upstream `sonapse-pico-c99` `f1cea07`.
 
 ## Intended use and limits
 
-These models are research artefacts for studying compression and robustness in a toy environment. They are not for control of real systems. Each finalist recipe has three training seeds, and training uses a single synthetic family. Other families are evaluated zero-shot only. The sensory gate assumes a static map. v2 models are dequantised to FP32 by the current C runtime. Full details are in `reports/LIMITATIONS.md` in the evidence dataset.
+These models are research artefacts for studying compression and robustness in a toy environment. They are not for control of real systems. Each finalist recipe has three training seeds, and training uses a single synthetic family. Other families are evaluated zero-shot only. The sensory gate assumes a static map. By default the C runtime dequantises v2 models to FP32 (v0.2 behaviour). The opt-in v0.3 packed-stream mode does not, and gives bit-identical results. No model has been tested on a microcontroller. Full details are in `reports/LIMITATIONS.md` in the evidence dataset.
 
 ## Training
 

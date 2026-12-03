@@ -5,7 +5,7 @@ authors:
   - family-names: Piper
     given-names: Kai
     alias: kai9987kai
-version: 0.1.0
+version: 0.3.0-dev
 date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/kai9987kai/SONAPSE-PICO-ASCENT"

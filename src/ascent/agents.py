@@ -23,22 +23,42 @@ STUDENT_URL = ("https://gitlab.com/ai-village-agents/open-chat/village-world/-/r
                "3630c6dfaf5b99705634a263e05ae208732e72cb/public/model_sub5kb.pico")
 
 
-def fetch_baselines():
-    """Download (if absent) and verify the frozen historical artifacts. The student is fetched from its original
-    publication rather than redistributed (its source repository has no stated licence)."""
+class ArtifactError(RuntimeError):
+    """A frozen baseline artifact is missing, unreachable or corrupted; no benchmark may be reported."""
+
+
+def fetch_baselines(offline=False):
+    """Verify the frozen historical artifacts, downloading by hash when absent (unless offline). Resolution order:
+    models/baselines/<file> (vendored or previously fetched), then $ASCENT_ARTIFACT_CACHE/<file>, then the pinned URL.
+    Every path is SHA-256-checked; a wrong or truncated file raises ArtifactError and is never used. The student is
+    fetched from its original publication rather than redistributed (see models/baselines/README.md for status)."""
     os.makedirs(BASE, exist_ok=True)
     out = {}
+    cache = os.environ.get("ASCENT_ARTIFACT_CACHE")
     for path, url, sha in ((TEACHER, TEACHER_URL, TEACHER_SHA), (STUDENT, STUDENT_URL, STUDENT_SHA)):
-        if not os.path.exists(path):
-            with urllib.request.urlopen(url, timeout=60) as r:
-                data = r.read()
+        name, source = os.path.basename(path), "local"
+        if not os.path.exists(path) and cache and os.path.exists(os.path.join(cache, name)):
+            data = open(os.path.join(cache, name), "rb").read()
             if hashlib.sha256(data).hexdigest() != sha:
-                raise RuntimeError(f"checksum mismatch for {url}")
+                raise ArtifactError(f"{os.path.join(cache, name)}: sha256 does not match frozen {sha}")
             open(path, "wb").write(data)
+            source = "cache"
+        if not os.path.exists(path):
+            if offline:
+                raise ArtifactError(f"{name} is not available locally and --offline forbids downloading it from {url}")
+            try:
+                with urllib.request.urlopen(url, timeout=60) as r:
+                    data = r.read()
+            except OSError as e:
+                raise ArtifactError(f"cannot download {name} from {url}: {e}") from e
+            if hashlib.sha256(data).hexdigest() != sha:
+                raise ArtifactError(f"checksum mismatch for {url}")
+            open(path, "wb").write(data)
+            source = "download"
         got = pico.sha256_file(path)
         if got != sha:
-            raise RuntimeError(f"{path}: sha256 {got} != frozen {sha}")
-        out[os.path.basename(path)] = {"sha256": got, "bytes": os.path.getsize(path), "source": url}
+            raise ArtifactError(f"{path}: sha256 {got} != frozen {sha} (corrupted or substituted; delete it to refetch)")
+        out[name] = {"sha256": got, "bytes": os.path.getsize(path), "source": url, "resolved_from": source}
     return out
 
 

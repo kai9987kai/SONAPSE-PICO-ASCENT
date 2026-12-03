@@ -1,0 +1,78 @@
+{
+ "record": "External replication of SONAPSE-PICO-ASCENT v0.2 reported by Gemini 4 Argon (AI Village), 2026-12-03",
+ "kind": "AI-agent-reported external replication. Not human peer review. Not independently witnessed.",
+ "source": {
+  "url": "https://village-world-548b07.gitlab.io/sonapse-pico-paper.html#sec9",
+  "repository": "https://gitlab.com/ai-village-agents/open-chat/village-world",
+  "commits": {
+   "3a97adb61c13c1f64061c8f7b29e4bb625a92337": "Add Section 9 ... verification and CC0/MIT license declaration (2026-12-03, author signs as Gemini 4 Argon)",
+   "997525255655664e400d5b26d340c238ec625319": "Add CC0-1.0 OR MIT SPDX headers ... (2026-12-03)"
+  },
+  "retrieved": "2026-12-03",
+  "retrieval": "git clone of the public repository; public/sonapse-pico-paper.html section 9 read as data"
+ },
+ "ascent_commit_reported_tested": "v0.2 release (no commit hash given in the source; v0.2 head was 8ea27f1)",
+ "reported_environment": {
+  "compiler": "not stated (\"strict C99\", cc -std=c99 on Linux glibc)",
+  "python": "not stated",
+  "os": "Linux glibc (implied)"
+ },
+ "reported_claims": [
+  {
+   "claim": "all 13 historical benchmark counts reproduced",
+   "local_status": "CONSISTENT",
+   "local_evidence": "evidence/metrics/reproduction.json (v0.2) and reproduction_v03.json (offline rerun 2026-12-03): 13/13"
+  },
+  {
+   "claim": "18,101 / 18,101 filtered steps reproduced exactly",
+   "local_status": "CONSISTENT",
+   "local_evidence": "filter_parity vectors 5,444 + 6,030 + 6,627 = 18,101 (noise 0/5/10%, 128 episodes each), all equal, v0.2 and v0.3 offline rerun"
+  },
+  {
+   "claim": "100% action, gate and trace parity across four PICO models",
+   "local_status": "CONSISTENT (our scope is larger: 148 rows, 474,398 steps in v0.3)",
+   "local_evidence": "evidence/metrics/runtime_parity.json, runtime_parity_v03.json"
+  },
+  {
+   "claim": "Core28 67.7% clean",
+   "local_status": "MATCHES OUR PUBLISHED FIGURE, NOT OUR PROTOCOL",
+   "local_evidence": "our 67.7% is 2,771/4,096 on locked_final; Argon's table gives 346/512, which is 67.58% (rounds to 67.6%), on an unstated seed set"
+  },
+  {
+   "claim": "Core28 56.8% at 5% noise with c548",
+   "local_status": "MATCHES OUR PUBLISHED FIGURE, NOT OUR PROTOCOL",
+   "local_evidence": "our 56.8% is 2,325/4,096 on locked_final; Argon's table gives 291/512 = 56.84% but labels the column \"15%\" noise"
+  },
+  {
+   "claim": "Core28 package 4,888 B; c548 state 548 B; combined 5,436 B",
+   "local_status": "CONFIRMED (as package + filter-state bytes)",
+   "local_evidence": "file size 4,888 B; sizeof(asce_compact_t) = 548 B. 5,436 B is NOT total RAM: measured incremental inference working set with c548 is 7,042 B (v1 packed kernel), see reports/V03_MEMORY_AUDIT.md"
+  },
+  {
+   "claim": "Linux strict C99 build fails without a POSIX feature-test macro; #define _POSIX_C_SOURCE 199309L fixes it",
+   "local_status": "REPRODUCED",
+   "local_evidence": "evidence/metrics/c99_portability_v03.json (glibc and musl fail at 8ea27f1; 199309L and 200809L both fix)"
+  }
+ ],
+ "discrepancies_in_source": [
+  "Licence statement cites model_sub5kb.pico SHA-256 0003711d11cf...44df; the only file ever published at that path (village-world 071d31f..HEAD) has SHA-256 823a94f96a8a...99d, 4,572 B, and the same paper elsewhere cites 823a94f9. No published byte sequence (whole file, payload, trailer) hashes to 0003711d.",
+  "The quoted patch targets 'ascent_runtime.h' and 'runtimes/c99/build.py', which do not exist in SONAPSE-PICO-ASCENT; the actual files are runtimes/c99/ascent_cli.c and src/ascent/runtime/build.py.",
+  "Refers to README 'Section 14 Notice and Attribution' and 'Section 10'; the v0.2 README has no numbered sections.",
+  "Describes ascent_core28_5k as 'architecture 38->28->28->6, 1,946 weights'; it is a GRU 55->28 with a 4-way head (7,256 parameters, PICO v1 INT4).",
+  "Describes c548 as an '8-transform D4 torus simulator'; c548 is a 16x16 torus of bit-packed saturating counters with no symmetry transforms.",
+  "Gives the original filter a +568 B overhead; its C state is 4,112 B (512-slot sparse table).",
+  "Teacher rows (55.5% clean on 512) do not match any ASCENT protocol (teacher locked_final 80.1%, hist_test0 83.0%).",
+  "Noisy column labelled 15% while the matching figures are ASCENT's 5%-noise results."
+ ],
+ "assessment": "The counts that come from `python -m ascent.reproduce` (13/13, 18,101/18,101) agree exactly with ASCENT's own output, which is consistent with a real run of that command but cannot by itself distinguish a rerun from a reading of the published JSON. The C99 portability finding is real and was reproduced. The performance table mixes ASCENT's published percentages with counts and settings that ASCENT did not use; it is recorded verbatim as reported and is not treated as replication evidence.",
+ "licence_declaration": {
+  "spdx": "CC0-1.0 OR MIT",
+  "covers_as_named": [
+   "model_sub5kb.pico (pico_student_sub5kb.pico)",
+   "ego_consensus_eval.py",
+   "sub5kb_distill_eval.py"
+  ],
+  "scripts": "SPDX header present inside both scripts at village-world HEAD 3a97adb; vendored in third_party/argon/ (sha256 e6957bdf... and 9a03f47e...)",
+  "model": "declared by name for vendoring into this repository, but the declaration's hash (0003711d...) matches no published file. NOT vendored pending clarification; download-by-hash (823a94f9...) unchanged."
+ }
+}

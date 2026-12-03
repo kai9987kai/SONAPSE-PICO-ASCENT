@@ -543,6 +543,19 @@
 | models/students/pico4_v2i3_s2.pico | noise 5% | 125/2048 | 6.1% [5.1%, 7.2%] | +80/−155 vs models/students/plus52_v2i4_s1.pico | 1.1e-06 (1.6e-05) |
 | models/students/pico4_v2i3_s2.pico+asce_c548 | noise 5% | 215/2048 | 10.5% [9.2%, 11.9%] | +162/−147 vs models/students/plus52_v2i4_s1.pico | 0.43 (1) |
 
+### eval_v03_asce_big17 (split dev, seeds 1000000..1000255)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| teacher+asce_c548 | noise 5% | 145/256 | 56.6% [50.5%, 62.6%] | reference |  |
+| teacher+asce_c854 | noise 5% | 146/256 | 57.0% [50.9%, 62.9%] | +25/−24 vs teacher+asce_c548 | 1 (1) |
+| teacher+asce_c2180 | noise 5% | 146/256 | 57.0% [50.9%, 62.9%] | +25/−24 vs teacher+asce_c548 | 1 (1) |
+| teacher+asce_original120 | noise 5% | 146/256 | 57.0% [50.9%, 62.9%] | +25/−24 vs teacher+asce_c548 | 1 (1) |
+| teacher | noise 5% | 4/256 | 1.6% [0.6%, 3.9%] | +1/−142 vs teacher+asce_c548 | 2.6e-41 (1.8e-40) |
+| models/finalists/ascent_core28_5k.pico+asce_c548 | noise 5% | 118/256 | 46.1% [40.1%, 52.2%] | +38/−65 vs teacher+asce_c548 | 0.01 (0.05) |
+| models/finalists/ascent_core28_5k.pico+asce_c2180 | noise 5% | 135/256 | 52.7% [46.6%, 58.8%] | +50/−60 vs teacher+asce_c548 | 0.39 (1) |
+| models/finalists/ascent_core28_5k.pico | noise 5% | 17/256 | 6.6% [4.2%, 10.4%] | +5/−133 vs teacher+asce_c548 | 2.3e-33 (1.4e-32) |
+
 ### eval_validation_selection (split validation, seeds 1500000..1500511)
 
 | Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |

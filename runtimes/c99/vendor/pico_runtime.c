@@ -622,18 +622,11 @@ static pico_status_t decode_tensor(const uint8_t *payload, size_t plen,
         return PICO_OK;
     }
 
-    /* ASCENT PATCH (2026-12-03): in PACKED mode the GRU step reads biases via `->f32`; an f16 bias kept raw
-     * left that pointer NULL and the bias was silently dropped. Decode row-vector f16 tensors to f32. */
-    if (mode == PICO_MODE_PACKED && desc->dtype == PICO_DTYPE_F16 && desc->rows == 1u) {
-        t->f32 = (float *)malloc(n * sizeof(float));
-        if (!t->f32) return PICO_ERR_NOMEM;
-        for (size_t i = 0; i < n; i++) {
-            t->f32[i] = pico_f16_to_f32(read_u16_le(raw + i * 2u));
-        }
-        return PICO_OK;
-    }
-
-    if (mode == PICO_MODE_PACKED) {
+    /* Keep 2D weight matrices packed in PICO_MODE_PACKED, but always decode 1D
+     * bias/vector tensors (rows == 1) to float32 so step kernels reading ->f32
+     * work identically for f32, f16, i8, and i4 biases.
+     * Credit: f16-bias PACKED bug reported in kai9987kai/SONAPSE-PICO-ASCENT. */
+    if (mode == PICO_MODE_PACKED && desc->rows > 1u) {
         t->raw = (uint8_t *)malloc(need);
         if (!t->raw) return PICO_ERR_NOMEM;
         memcpy(t->raw, raw, need);

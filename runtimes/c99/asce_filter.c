@@ -9,12 +9,13 @@ static int last_action(const float *in) {
     return -1;
 }
 
-/* ===================== original algorithm, sparse 512-slot table ===================== */
-static unsigned slot_of(unsigned key) { return (key * 2654435761u) >> 23 & 511u; }
+/* ===================== original algorithm, sparse table (512 slots by default) ===================== */
+#define SLOT_MASK ((unsigned)ASCE_ORIG_SLOTS - 1u)
+static unsigned slot_of(unsigned key) { return (key * 2654435761u) >> (32 - ASCE_ORIG_SLOT_BITS) & SLOT_MASK; }
 
 static asce_cell_t *find_cell(asce_orig_t *f, int y, int x) {
-    unsigned key = (unsigned)(128 * y + x + 1), i = slot_of(key);
-    for (int n = 0; n < 512; n++, i = (i + 1) & 511u) {
+    unsigned key = (unsigned)(ASCE_ORIG_STRIDE * y + x + 1), i = slot_of(key);
+    for (int n = 0; n < ASCE_ORIG_SLOTS; n++, i = (i + 1) & SLOT_MASK) {
         if (f->slot[i].key == key) return &f->slot[i];
         if (f->slot[i].key == 0) return NULL;
     }
@@ -22,8 +23,8 @@ static asce_cell_t *find_cell(asce_orig_t *f, int y, int x) {
 }
 
 static asce_cell_t *get_cell(asce_orig_t *f, int y, int x) {
-    unsigned key = (unsigned)(128 * y + x + 1), i = slot_of(key);
-    for (int n = 0; n < 512; n++, i = (i + 1) & 511u) {
+    unsigned key = (unsigned)(ASCE_ORIG_STRIDE * y + x + 1), i = slot_of(key);
+    for (int n = 0; n < ASCE_ORIG_SLOTS; n++, i = (i + 1) & SLOT_MASK) {
         if (f->slot[i].key == key) return &f->slot[i];
         if (f->slot[i].key == 0) {
             memset(&f->slot[i], 0, sizeof f->slot[i]);
@@ -31,10 +32,10 @@ static asce_cell_t *get_cell(asce_orig_t *f, int y, int x) {
             return &f->slot[i];
         }
     }
-    return NULL; /* unreachable within the 60-step contract (<= 320 cells) */
+    return NULL; /* unreachable within the ASCE_MAX_STEPS contract (<= 25 + 5*MAX_STEPS cells < 0.62 * slots) */
 }
 
-void asce_orig_reset(asce_orig_t *f) { memset(f, 0, sizeof *f); f->y = f->x = 64; }
+void asce_orig_reset(asce_orig_t *f) { memset(f, 0, sizeof *f); f->y = f->x = ASCE_ORIG_ORIGIN; }
 
 int asce_orig_apply(asce_orig_t *f, const float *in, float *out) {
     asce_cell_t *c[25];

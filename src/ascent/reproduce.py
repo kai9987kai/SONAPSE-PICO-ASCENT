@@ -28,6 +28,10 @@ from .filters import FilteredAgent, OriginalGate
 EGO_URL = ("https://gitlab.com/ai-village-agents/open-chat/village-world/-/raw/"
            "5ed84a2c97e2b8efc2546da8dc4266f084484a95/public/ego_consensus_eval.py")
 EGO_SHA = "c7141d071f46b47b3a0e49c898f6406a4f073bfec8a474102cb26c0e63a23181"
+# v0.3: the same script re-published by its author with an SPDX header (CC0-1.0 OR MIT, village-world 9975252) and
+# vendored in third_party/argon/. Only comment lines differ; the EgoConsensusWrapper class AST is identical.
+EGO_LICENSED_SHA = "e6957bdf2207870d8a38684cd9f83fcb2958feef0760ce809a38de400dd8c16b"
+EGO_VENDORED = os.path.join(splits.ROOT, "third_party", "argon", "ego_consensus_eval.py")
 CACHE = os.path.join(splits.ROOT, ".cache")
 
 REPORTED = {
@@ -39,20 +43,31 @@ REPORTED = {
 }
 
 
-def load_reference_wrapper():
+def load_reference_wrapper(offline=False, info=None):
     """Return the original EgoConsensusWrapper class (pinned, hash-checked), executing ONLY the class definition
-    (never the module's top-level code). Returns None if unavailable (offline)."""
+    (never the module's top-level code). Sources, in order: the licensed vendored copy (third_party/argon), the
+    cache, the pinned URL (skipped when offline). Returns None if none is available."""
     os.makedirs(CACHE, exist_ok=True)
     p = os.path.join(CACHE, "ego_consensus_eval.py")
-    try:
-        if not os.path.exists(p):
-            with urllib.request.urlopen(EGO_URL, timeout=60) as r:
-                open(p, "wb").write(r.read())
-    except Exception:  # noqa: BLE001
-        return None
+    if os.path.exists(EGO_VENDORED):
+        p, src_kind = EGO_VENDORED, "vendored (CC0-1.0 OR MIT)"
+    else:
+        src_kind = "cache"
+        try:
+            if not os.path.exists(p):
+                if offline:
+                    return None
+                src_kind = "download"
+                with urllib.request.urlopen(EGO_URL, timeout=60) as r:
+                    open(p, "wb").write(r.read())
+        except Exception:  # noqa: BLE001
+            return None
     src = open(p, "rb").read()
-    if hashlib.sha256(src).hexdigest() != EGO_SHA:
-        raise RuntimeError("reference filter checksum mismatch")
+    h = hashlib.sha256(src).hexdigest()
+    if h not in (EGO_SHA, EGO_LICENSED_SHA):
+        raise RuntimeError(f"reference filter checksum mismatch: {p} sha256 {h}")
+    if info is not None:
+        info.update({"source": src_kind, "path": os.path.relpath(p, splits.ROOT).replace("\\", "/"), "sha256": h})
     tree = ast.parse(src)
     cls = [n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "EgoConsensusWrapper"][0]
     ns = {"np": np, "ACTIONS": ACTIONS}
@@ -108,8 +123,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m ascent.reproduce")
     ap.add_argument("--baseline", default="all")
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--offline", action="store_true", help="never use the network; local/vendored artifacts only")
+    ap.add_argument("--out", default=None, help="results JSON (default evidence/metrics/reproduction.json)")
+    ap.add_argument("--certificate", default=None, help="also write a reproducibility certificate JSON here")
     a = ap.parse_args(argv)
-    out = {"artifacts": A.fetch_baselines()}
+    out = {"artifacts": A.fetch_baselines(offline=a.offline)}
     for nm, path in (("teacher", A.TEACHER), ("student", A.STUDENT)):
         data = open(path, "rb").read()
         hdr, t = pico.parse(data)
@@ -158,7 +176,9 @@ def main(argv=None):
             base[f"{spec}_noise{nz}"] = {"wins": k, "n": 256, "rate": stats.fmt_rate(k, 256)}
     out["reference_baselines_fresh256"] = base
     print(json.dumps(base), flush=True)
-    Ref = load_reference_wrapper()
+    ref_info = {}
+    Ref = load_reference_wrapper(a.offline, ref_info)
+    out["filter_reference"] = ref_info or "unavailable"
     if Ref is None:
         out["filter_parity"] = "reference unavailable (offline)"
     else:
@@ -167,10 +187,14 @@ def main(argv=None):
         print(json.dumps(out["filter_parity"]), flush=True)
     d = os.path.join(splits.ROOT, "evidence", "metrics")
     os.makedirs(d, exist_ok=True)
-    json.dump(out, open(os.path.join(d, "reproduction.json"), "w"), indent=1)
+    json.dump(out, open(a.out or os.path.join(d, "reproduction.json"), "w"), indent=1)
     allm = all(all(v["match"].values()) for v in hist.values())
+    if a.certificate:
+        from .certificate import write_certificate
+        write_certificate(a.certificate, out, allm)
     print("ALL HISTORICAL COUNTS REPRODUCED" if allm else "MISMATCH - see reproduction.json")
+    return 0 if allm else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
