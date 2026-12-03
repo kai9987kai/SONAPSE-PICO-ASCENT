@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.cache/
+logs/
+runtimes/c99/build/
+*.pdb
+.pytest_cache/
+# Historical student: fetched from its original publication (no licence stated), never redistributed
+models/baselines/pico_student_sub5kb.pico
+release/

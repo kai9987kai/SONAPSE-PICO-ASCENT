@@ -1,0 +1,101 @@
+{
+ "bytes": 4888,
+ "sha256": "d5dbdcd3ef2213bfb39ab1c500737063f560aa05c52568f3e74e9fc77b4f1fbd",
+ "best_round": 5,
+ "history": [
+  {
+   "round": 0,
+   "dev_clean": 0.4453125,
+   "dev_noise": 0.1875,
+   "score": 0.4453125,
+   "bytes": 4888,
+   "qat": false,
+   "t": 81.94234609603882
+  },
+  {
+   "round": 1,
+   "dev_clean": 0.6171875,
+   "dev_noise": 0.20703125,
+   "score": 0.6171875,
+   "bytes": 4888,
+   "qat": false,
+   "t": 142.24756574630737
+  },
+  {
+   "round": 2,
+   "dev_clean": 0.5390625,
+   "dev_noise": 0.11328125,
+   "score": 0.5390625,
+   "bytes": 4888,
+   "qat": false,
+   "t": 530.7318546772003
+  },
+  {
+   "round": 3,
+   "dev_clean": 0.62890625,
+   "dev_noise": 0.15234375,
+   "score": 0.62890625,
+   "bytes": 4888,
+   "qat": true,
+   "t": 631.3579556941986
+  },
+  {
+   "round": 4,
+   "dev_clean": 0.578125,
+   "dev_noise": 0.15625,
+   "score": 0.578125,
+   "bytes": 4888,
+   "qat": true,
+   "t": 828.7373688220978
+  },
+  {
+   "round": 5,
+   "dev_clean": 0.640625,
+   "dev_noise": 0.15625,
+   "score": 0.640625,
+   "bytes": 4888,
+   "qat": true,
+   "t": 966.9432015419006
+  }
+ ],
+ "config": {
+  "hidden": 28,
+  "format": "v1",
+  "bits": {
+   "w_ih": 4,
+   "w_hh": 4,
+   "head_w": 4,
+   "b_ih": 16,
+   "b_hh": 16,
+   "head_b": 16
+  },
+  "budget_bytes": 5000,
+  "init": "causal_ridge",
+  "init_rank": "causal_logit",
+  "label": "teacher",
+  "w_ce": 1.0,
+  "w_kd": 1.0,
+  "kd_T": 2.0,
+  "rounds": 6,
+  "episodes_per_round": 768,
+  "beta0": 1.0,
+  "beta_decay": 0.5,
+  "train_noise": [
+   0.0
+  ],
+  "epochs": 12,
+  "lr": 0.003,
+  "batch": 64,
+  "qat_from_round": 3,
+  "dev_n": 256,
+  "dev_noise": 0.05,
+  "dev_metric_weights": {
+   "clean": 1.0,
+   "noise": 0.0
+  },
+  "max_dataset_episodes": 6000
+ },
+ "train_seed": 0,
+ "wall_s": 966.9442348480225,
+ "params": 7256
+}

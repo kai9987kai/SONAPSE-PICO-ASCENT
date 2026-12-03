@@ -1,0 +1,14 @@
+# Shared settings for the compression ladder and CORE finalists (overridden per experiment)
+hidden: 28
+format: v1
+label: expert
+w_ce: 1.0
+w_kd: 0.5
+init: causal_ridge
+rounds: 8
+episodes_per_round: 1024
+epochs: 10
+qat_from_round: 4
+train_noise: [0.0]
+max_dataset_episodes: 8000
+dev_n: 256

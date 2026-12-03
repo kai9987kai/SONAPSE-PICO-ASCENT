@@ -1,0 +1,5 @@
+rounds: 3
+episodes_per_round: 128
+epochs: 2
+qat_from_round: 1
+dev_n: 64

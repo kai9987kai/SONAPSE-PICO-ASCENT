@@ -1,0 +1,254 @@
+{
+ "split": "validation",
+ "n": 512,
+ "training_seeds_per_arm": 1,
+ "rows": [
+  {
+   "mechanism": "Causal-unit pruning + ridge initialisation (removed)",
+   "arm": "abl_init_random",
+   "reference": "core_s0",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.63671875,
+   "ref_success": 0.650390625,
+   "diff": -0.013671875,
+   "diff_ci95": [
+    -0.0625,
+    0.037109375
+   ],
+   "gains": 79,
+   "losses": 86,
+   "mcnemar_p": 0.6405622342031336,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  },
+  {
+   "mechanism": "On-policy DAgger (removed: behaviour cloning only)",
+   "arm": "abl_no_dagger",
+   "reference": "core_s0",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.60546875,
+   "ref_success": 0.650390625,
+   "diff": -0.044921875,
+   "diff_ci95": [
+    -0.095703125,
+    0.005859375
+   ],
+   "gains": 73,
+   "losses": 96,
+   "mcnemar_p": 0.09029051545852325,
+   "mcnemar_p_holm": 0.722324123668186,
+   "evidence": "Inconclusive"
+  },
+  {
+   "mechanism": "Quantisation-aware training (removed: PTQ only)",
+   "arm": "abl_ptq_only",
+   "reference": "core_s0",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.4765625,
+   "ref_success": 0.650390625,
+   "diff": -0.173828125,
+   "diff_ci95": [
+    -0.224609375,
+    -0.125
+   ],
+   "gains": 49,
+   "losses": 138,
+   "mcnemar_p": 5.3246946022761127e-11,
+   "mcnemar_p_holm": 5.857164062503723e-10,
+   "evidence": "Harmful"
+  },
+  {
+   "mechanism": "Teacher-logit labels instead of MapperExpert labels",
+   "arm": "core_teacherlabel_s0",
+   "reference": "core_s0",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.66015625,
+   "ref_success": 0.650390625,
+   "diff": 0.009765625,
+   "diff_ci95": [
+    -0.03715820312499998,
+    0.060546875
+   ],
+   "gains": 83,
+   "losses": 78,
+   "mcnemar_p": 0.7526889571542655,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  },
+  {
+   "mechanism": "Longer DAgger (8 rounds x 1024 vs 6 x 768)",
+   "arm": "core28_v1",
+   "reference": "core_s0",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.662109375,
+   "ref_success": 0.650390625,
+   "diff": 0.01171875,
+   "diff_ci95": [
+    -0.03515625,
+    0.060546875
+   ],
+   "gains": 77,
+   "losses": 71,
+   "mcnemar_p": 0.6812170868939299,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  },
+  {
+   "mechanism": "Noise-aware distillation (clean-stream targets)",
+   "arm": "core28_v1_noise",
+   "reference": "core28_v1",
+   "condition": "noise0.05",
+   "n": 512,
+   "arm_success": 0.35546875,
+   "ref_success": 0.11328125,
+   "diff": 0.2421875,
+   "diff_ci95": [
+    0.19721679687500002,
+    0.287109375
+   ],
+   "gains": 149,
+   "losses": 25,
+   "mcnemar_p": 1.0880793975070682e-22,
+   "mcnemar_p_holm": 1.305695277008482e-21,
+   "evidence": "Supported"
+  },
+  {
+   "mechanism": "Noise-aware distillation, clean regression",
+   "arm": "core28_v1_noise",
+   "reference": "core28_v1",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.642578125,
+   "ref_success": 0.662109375,
+   "diff": -0.01953125,
+   "diff_ci95": [
+    -0.0703125,
+    0.03125
+   ],
+   "gains": 76,
+   "losses": 86,
+   "mcnemar_p": 0.47961516880825256,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  },
+  {
+   "mechanism": "PICO v2 INT3 at H=37 vs v1 INT4 at H=28 (same budget)",
+   "arm": "core37_v2i3",
+   "reference": "core28_v1",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.662109375,
+   "ref_success": 0.662109375,
+   "diff": 0.0,
+   "diff_ci95": [
+    -0.048828125,
+    0.048828125
+   ],
+   "gains": 79,
+   "losses": 79,
+   "mcnemar_p": 1.0,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  },
+  {
+   "mechanism": "PICO v2 INT2 at H=48 vs v1 INT4 at H=28 (same budget)",
+   "arm": "core48_v2i2",
+   "reference": "core28_v1",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.53515625,
+   "ref_success": 0.662109375,
+   "diff": -0.126953125,
+   "diff_ci95": [
+    -0.177734375,
+    -0.078125
+   ],
+   "gains": 57,
+   "losses": 122,
+   "mcnemar_p": 1.3332849321178473e-06,
+   "mcnemar_p_holm": 1.3332849321178473e-05,
+   "evidence": "Harmful"
+  },
+  {
+   "mechanism": "Compact 548 B gate vs original 4,112 B gate",
+   "arm": "core28_v1+asce_c548",
+   "reference": "core28_v1+asce_original",
+   "condition": "noise0.05",
+   "n": 512,
+   "arm_success": 0.578125,
+   "ref_success": 0.578125,
+   "diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "gains": 0,
+   "losses": 0,
+   "mcnemar_p": 1.0,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  },
+  {
+   "mechanism": "Compact gate vs no filter",
+   "arm": "core28_v1+asce_c548",
+   "reference": "core28_v1",
+   "condition": "noise0.05",
+   "n": 512,
+   "arm_success": 0.578125,
+   "ref_success": 0.11328125,
+   "diff": 0.46484375,
+   "diff_ci95": [
+    0.41796875,
+    0.51171875
+   ],
+   "gains": 252,
+   "losses": 14,
+   "mcnemar_p": 1.2836420126982344e-57,
+   "mcnemar_p_holm": 1.6687346165077047e-56,
+   "evidence": "Supported"
+  },
+  {
+   "mechanism": "Filter on top of noise-aware student",
+   "arm": "core28_v1_noise+asce_c548",
+   "reference": "core28_v1_noise",
+   "condition": "noise0.05",
+   "n": 512,
+   "arm_success": 0.486328125,
+   "ref_success": 0.35546875,
+   "diff": 0.130859375,
+   "diff_ci95": [
+    0.078125,
+    0.18359375
+   ],
+   "gains": 132,
+   "losses": 65,
+   "mcnemar_p": 2.0736950105732584e-06,
+   "mcnemar_p_holm": 1.8663255095159325e-05,
+   "evidence": "Supported"
+  },
+  {
+   "mechanism": "Compact gate, clean regression",
+   "arm": "core28_v1+asce_c548",
+   "reference": "core28_v1",
+   "condition": "clean",
+   "n": 512,
+   "arm_success": 0.662109375,
+   "ref_success": 0.662109375,
+   "diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "gains": 0,
+   "losses": 0,
+   "mcnemar_p": 1.0,
+   "mcnemar_p_holm": 1.0,
+   "evidence": "Neutral"
+  }
+ ]
+}

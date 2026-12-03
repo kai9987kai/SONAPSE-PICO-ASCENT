@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pico binary
+*.parquet binary
+*.exe binary

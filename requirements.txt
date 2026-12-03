@@ -1,0 +1,8 @@
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14
+PyYAML>=6
+psutil>=5.9
+torch>=2.2        # training only; inference needs NumPy only
+pytest>=8
+ziglang>=0.11     # optional: portable C compiler if no cc/gcc/clang is installed

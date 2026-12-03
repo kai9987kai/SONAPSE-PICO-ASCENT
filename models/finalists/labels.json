@@ -1,0 +1,8 @@
+{
+ "ascent_plus52_10k": "ASCENT-PLUS GRU-52 v2 INT4 (9.8 KB)",
+ "ascent_core28_5k": "ASCENT-CORE GRU-28 v1 INT4 (4.9 KB)",
+ "ascent_core28n_5k": "ASCENT-CORE-N noise-aware GRU-28 (4.9 KB)",
+ "ascent_micro14_2k5": "ASCENT-MICRO GRU-14 v1 INT4 (2.5 KB)",
+ "ascent_nano9_1k": "ASCENT-NANO GRU-9 v2 INT3 (955 B)",
+ "ascent_pico4_512": "ASCENT-PICO GRU-4 v2 INT3 (444 B)"
+}

@@ -1,0 +1,25 @@
+{
+ "model": "models/students/core_s0.pico (f16 biases)",
+ "unpatched_packed": {
+  "steps": 752,
+  "action_eq": 580,
+  "gate_eq": 752,
+  "obs_eq": 752,
+  "max_logit_diff": 5.575975421691894,
+  "max_hidden_diff": 1.7037140730411682,
+  "episodes": 16,
+  "trace_eq": 0,
+  "mean_logit_diff": 1.9131140628446461
+ },
+ "unpatched_fp32": {
+  "steps": 752,
+  "action_eq": 752,
+  "gate_eq": 752,
+  "obs_eq": 752,
+  "max_logit_diff": 2.9072509768468535e-06,
+  "max_hidden_diff": 7.154017944710489e-07,
+  "episodes": 16,
+  "trace_eq": 16,
+  "mean_logit_diff": 6.955825941098045e-07
+ }
+}

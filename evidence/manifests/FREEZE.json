@@ -1,0 +1,45 @@
+{
+ "frozen_at": "2026-12-03T02:59:14+00:00",
+ "selection_evidence": "evidence/metrics/eval_validation_selection.json (validation split, n=512, seeds 1,500,000..1,500,511)",
+ "selection_rule": "Per byte budget: highest validation clean success among pilot students with file bytes <= budget; ties broken by validation 5% flip-noise success with asce_c548. ascent_core28n_5k: highest validation 5% raw-noise success at <= 5,000 B. Rule written before any public_test or locked_final evaluation of these models.",
+ "deployment_filter": "asce_c548 (548 B state) recommended for noisy sensors",
+ "training_seeds_per_model": 1,
+ "models": {
+  "ascent_plus52_10k": {
+   "source": "models/students/plus52_v2i4.pico",
+   "sha256": "a55a4b2df591f9af3b1aa8ad8f11d8f2422aa3ba0141db29ec0d6f036d2ddce7",
+   "bytes": 9774,
+   "budget_bytes": 10000
+  },
+  "ascent_core28_5k": {
+   "source": "models/students/core28_v1.pico",
+   "sha256": "89bffac63bdcbe52fb4a35d40748ed0b3c07f5fd7c75293870d43aceb2f84453",
+   "bytes": 4888,
+   "budget_bytes": 5000
+  },
+  "ascent_core28n_5k": {
+   "source": "models/students/core28_v1_noise.pico",
+   "sha256": "0d1fadc130a7ec8e43e65e1995aab751cfe2a7c89b9f00a1cbbd3cee2b69849c",
+   "bytes": 4888,
+   "budget_bytes": 5000
+  },
+  "ascent_micro14_2k5": {
+   "source": "models/students/micro14_v1.pico",
+   "sha256": "e79dbd86343cc5e2efac73a8bb7e086b62434f2cc26d453daaab3827cdcac01e",
+   "bytes": 2480,
+   "budget_bytes": 2500
+  },
+  "ascent_nano9_1k": {
+   "source": "models/students/nano9_v2i3.pico",
+   "sha256": "4f469d2ed035bb5801cf5bdd4844d0da3b5844a121eac5ceb8cded689ab160de",
+   "bytes": 955,
+   "budget_bytes": 1000
+  },
+  "ascent_pico4_512": {
+   "source": "models/students/pico4_v2i3.pico",
+   "sha256": "affa9c2ebee7c0cf04c53651c7f1b4a383224f7943bec69f1ccd6a966a9bd58b",
+   "bytes": 444,
+   "budget_bytes": 512
+  }
+ }
+}

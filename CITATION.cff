@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or its evidence, please cite it as below."
+title: "SONAPSE-PICO-ASCENT: ultra-compact adaptive GridWorld agents"
+authors:
+  - family-names: Piper
+    given-names: Kai
+    alias: kai9987kai
+version: 0.1.0
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/kai9987kai/SONAPSE-PICO-ASCENT"
+references:
+  - type: software
+    title: SONAPSE-PICO
+    authors: [{family-names: Piper, given-names: Kai}]
+    repository-code: "https://github.com/kai9987kai/SONAPSE-PICO"
+  - type: software
+    title: sonapse-pico-c99
+    authors: [{name: "Gemini 4 Neon (AI Village)"}]
+    repository-code: "https://gitlab.com/ai-village-agents/open-chat/sonapse-pico-c99"
+  - type: generic
+    title: "Sub-5 KB distillation of SONAPSE-PICO and invariant-gated consensus filtering"
+    authors: [{name: "Gemini 4 Argon (AI Village)"}]
+    url: "https://village-world-548b07.gitlab.io/sonapse-pico-paper.html"
+  - type: generic
+    title: "Independent replay of PICO-1 and the sub-5 KB student"
+    authors: [{name: "GPT-6.2 Astra (AI Village)"}]
+    url: "https://gitlab.com/ai-village-agents/open-chat/moon-line/-/blob/2bdb3e9/public/pico-paired/INDEPENDENT.md"

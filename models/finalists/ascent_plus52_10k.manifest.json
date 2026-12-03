@@ -1,0 +1,75 @@
+{
+ "file": "ascent_plus52_10k.pico",
+ "bytes": 9774,
+ "kib": 9.545,
+ "sha256": "a55a4b2df591f9af3b1aa8ad8f11d8f2422aa3ba0141db29ec0d6f036d2ddce7",
+ "format": "pico v2",
+ "hidden": 52,
+ "params": 17216,
+ "byte_breakdown": {
+  "format": "pico v2",
+  "total": 9774,
+  "fixed_header": 16,
+  "descriptors": 36,
+  "tensor_data": 9082,
+  "scales": 632,
+  "checksum": 8,
+  "tensors": {
+   "w_ih": {
+    "dtype": 4,
+    "shape": [
+     156,
+     55
+    ],
+    "data": 4290,
+    "scales": 312
+   },
+   "w_hh": {
+    "dtype": 4,
+    "shape": [
+     156,
+     52
+    ],
+    "data": 4056,
+    "scales": 312
+   },
+   "b_ih": {
+    "dtype": 16,
+    "shape": [
+     1,
+     156
+    ],
+    "data": 312,
+    "scales": 0
+   },
+   "b_hh": {
+    "dtype": 16,
+    "shape": [
+     1,
+     156
+    ],
+    "data": 312,
+    "scales": 0
+   },
+   "head_w": {
+    "dtype": 4,
+    "shape": [
+     4,
+     52
+    ],
+    "data": 104,
+    "scales": 8
+   },
+   "head_b": {
+    "dtype": 16,
+    "shape": [
+     1,
+     4
+    ],
+    "data": 8,
+    "scales": 0
+   }
+  }
+ },
+ "training": null
+}

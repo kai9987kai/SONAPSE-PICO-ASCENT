@@ -1,0 +1,27 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - run: pip install numpy pandas pyarrow PyYAML psutil pytest ziglang
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pytest -q
+  sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          cd runtimes/c99
+          cc -std=c99 -O1 -g -fsanitize=address,undefined -Wall -Wextra -o asan_cli ascent_cli.c ascent_v2.c asce_filter.c vendor/pico_runtime.c -lm
+          ./asan_cli sizes
+          ./asan_cli selftest ../../models/baselines/pico1_teacher.pico
+          ./asan_cli info ../../models/baselines/pico1_teacher.pico --packed

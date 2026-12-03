@@ -1,0 +1,27 @@
+# Pilot campaign: compression ladder + CORE variants + three ablations (1 training seed each; screening only).
+experiments:
+  - {id: core28_v1, config: configs/distillation/ladder.yaml, seed: 0, priority: 1}
+  - {id: core28_v1_noise, config: configs/distillation/ladder.yaml, seed: 0, priority: 1,
+     set: {train_noise: [0.0, 0.0, 0.02, 0.05, 0.1], dev_metric_weights: {clean: 0.5, noise: 0.5}}}
+  - {id: core37_v2i3, config: configs/distillation/ladder.yaml, seed: 0, priority: 1,
+     set: {hidden: 37, format: v2, bits: {w_ih: 3, w_hh: 3, head_w: 3, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: core48_v2i2, config: configs/distillation/ladder.yaml, seed: 0, priority: 2,
+     set: {hidden: 48, format: v2, bits: {w_ih: 2, w_hh: 2, head_w: 2, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: plus52_v2i4, config: configs/distillation/ladder.yaml, seed: 0, priority: 2,
+     set: {hidden: 52, format: v2, budget_bytes: 10000, bits: {w_ih: 4, w_hh: 4, head_w: 4, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: micro21_v2i3, config: configs/distillation/ladder.yaml, seed: 0, priority: 2,
+     set: {hidden: 21, format: v2, budget_bytes: 2500, bits: {w_ih: 3, w_hh: 3, head_w: 3, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: micro14_v1, config: configs/distillation/ladder.yaml, seed: 0, priority: 3,
+     set: {hidden: 14, budget_bytes: 2500}}
+  - {id: nano9_v2i3, config: configs/distillation/ladder.yaml, seed: 0, priority: 2,
+     set: {hidden: 9, format: v2, budget_bytes: 1000, bits: {w_ih: 3, w_hh: 3, head_w: 3, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: nano12_v2i2, config: configs/distillation/ladder.yaml, seed: 0, priority: 3,
+     set: {hidden: 12, format: v2, budget_bytes: 1000, bits: {w_ih: 2, w_hh: 2, head_w: 2, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: pico4_v2i3, config: configs/distillation/ladder.yaml, seed: 0, priority: 2,
+     set: {hidden: 4, format: v2, budget_bytes: 512, bits: {w_ih: 3, w_hh: 3, head_w: 3, b_ih: 16, b_hh: 16, head_b: 16}}}
+  - {id: pico6_v2i2, config: configs/distillation/ladder.yaml, seed: 0, priority: 3,
+     set: {hidden: 6, format: v2, budget_bytes: 512, bits: {w_ih: 2, w_hh: 2, head_w: 2, b_ih: 16, b_hh: 16, head_b: 16}}}
+  # ablations against models/students/core_s0 (configs/distillation/core.yaml, seed 0)
+  - {id: abl_init_random, config: configs/distillation/core.yaml, seed: 0, priority: 4, set: {init: random}}
+  - {id: abl_no_dagger, config: configs/distillation/core.yaml, seed: 0, priority: 4, set: {beta_decay: 1.0}}
+  - {id: abl_ptq_only, config: configs/distillation/core.yaml, seed: 0, priority: 4, set: {qat: false}}

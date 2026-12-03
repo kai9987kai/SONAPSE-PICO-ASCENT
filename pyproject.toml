@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sonapse-pico-ascent"
+version = "0.1.0"
+description = "Ultra-compact adaptive GridWorld agents: causal compression, distillation, INT2-4 PICO containers, compact sensory filters"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Kai Piper"}]
+dependencies = ["numpy>=1.26", "pandas>=2.0", "pyarrow>=14", "PyYAML>=6", "psutil>=5.9"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2"]
+c = ["ziglang>=0.11"]
+test = ["pytest>=8"]
+publish = ["huggingface_hub>=0.24"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

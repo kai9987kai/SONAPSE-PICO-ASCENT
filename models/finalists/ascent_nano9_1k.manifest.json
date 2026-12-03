@@ -1,0 +1,75 @@
+{
+ "file": "ascent_nano9_1k.pico",
+ "bytes": 955,
+ "kib": 0.933,
+ "sha256": "4f469d2ed035bb5801cf5bdd4844d0da3b5844a121eac5ceb8cded689ab160de",
+ "format": "pico v2",
+ "hidden": 9,
+ "params": 1822,
+ "byte_breakdown": {
+  "format": "pico v2",
+  "total": 955,
+  "fixed_header": 16,
+  "descriptors": 36,
+  "tensor_data": 779,
+  "scales": 116,
+  "checksum": 8,
+  "tensors": {
+   "w_ih": {
+    "dtype": 3,
+    "shape": [
+     27,
+     55
+    ],
+    "data": 557,
+    "scales": 54
+   },
+   "w_hh": {
+    "dtype": 3,
+    "shape": [
+     27,
+     9
+    ],
+    "data": 92,
+    "scales": 54
+   },
+   "b_ih": {
+    "dtype": 16,
+    "shape": [
+     1,
+     27
+    ],
+    "data": 54,
+    "scales": 0
+   },
+   "b_hh": {
+    "dtype": 16,
+    "shape": [
+     1,
+     27
+    ],
+    "data": 54,
+    "scales": 0
+   },
+   "head_w": {
+    "dtype": 3,
+    "shape": [
+     4,
+     9
+    ],
+    "data": 14,
+    "scales": 8
+   },
+   "head_b": {
+    "dtype": 16,
+    "shape": [
+     1,
+     4
+    ],
+    "data": 8,
+    "scales": 0
+   }
+  }
+ },
+ "training": null
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SONAPSE-PICO-ASCENT lab</title>
+<style>
+:root{--paper:#E9EEF2;--card:#F7F9FB;--ink:#18222D;--mute:#5B6873;--line:#CBD5DE;--copper:#B5652B;--blue:#2B6F8F;--gold:#D9A21B;--brick:#A63D40;
+--disp:"Bahnschrift","DIN Alternate","Arial Narrow",sans-serif;--body:"Segoe UI",system-ui,sans-serif;--mono:"Cascadia Mono","Consolas",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+header{padding:22px 28px 14px;border-bottom:1px solid var(--line)}
+h1{font:600 30px/1.1 var(--disp);letter-spacing:.02em;margin:0}
+h1 small{font:400 15px var(--body);color:var(--mute);margin-left:10px;letter-spacing:0}
+h2{font:600 15px var(--disp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:var(--mute)}
+.lede{margin:6px 0 16px;color:var(--mute);max-width:80ch}
+#ruler{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--line) calc(10% - 1px) 10%),var(--card);border:1px solid var(--line)}
+#ruler .seg{position:absolute;top:3px;bottom:3px}
+.seg.copper{background:var(--copper)}.seg.blue{background:var(--blue)}.seg.gold{background:var(--gold)}
+#ruler .lim{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--ink)}
+#ruler .lim::after{content:attr(data-l);position:absolute;top:-17px;left:4px;font:11px var(--mono);white-space:nowrap;color:var(--ink)}
+#ruler .lim.r::after{left:auto;right:4px}
+#rulerText{font:13px var(--mono);margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+#rulerText .k{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.k.copper{background:var(--copper)}.k.blue{background:var(--blue)}.k.gold{background:var(--gold)}
+#rulerText .sum{color:var(--mute)}
+#rulerNote{font-size:12px;color:var(--mute);margin:2px 0 0}
+main{display:grid;grid-template-columns:270px 1fr;gap:22px;padding:20px 28px}
+aside label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+select,input[type=number]{width:100%;font:14px var(--body);padding:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--copper)}
+button{font:600 13px var(--disp);letter-spacing:.05em;text-transform:uppercase;padding:8px 12px;border:1px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--card)}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:12px}
+.note{font-size:12px;color:var(--mute)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:22px}
+.panel{background:var(--card);border:1px solid var(--line);padding:14px}
+.panel .title{font:600 17px var(--disp)}
+.panel .status{font:12px var(--mono);color:var(--mute);margin-bottom:8px}
+.panel canvas{width:100%;max-width:390px;aspect-ratio:1;display:block}
+.views{display:flex;gap:16px;margin:12px 0 6px;font-size:12px;color:var(--mute)}
+.view{display:grid;grid-template-columns:repeat(5,16px);gap:2px;margin-top:4px}
+.view i{width:16px;height:16px;background:#F7F9FB;border:1px solid var(--line)}
+.view i.w{background:#3A4652}.view i.r{box-shadow:inset 0 0 0 4px var(--gold)}.view i.fix{outline:2px solid var(--brick);outline-offset:-2px}
+.logits{display:flex;align-items:flex-end;gap:4px;height:52px;margin-top:6px}
+.logits i{flex:1;background:var(--blue);color:#fff;font:11px var(--mono);font-style:normal;text-align:center;overflow:hidden}
+.hidden{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:1px;margin-top:6px}
+.hidden i{height:12px}
+.gate{font:12px var(--mono);margin-top:8px;padding:4px 6px;border-left:3px solid var(--line)}
+.gate.on{border-color:var(--brick);color:var(--brick)}
+nav.tabs{display:flex;gap:0;margin:26px 0 0;border-bottom:1px solid var(--ink)}
+nav.tabs button{border:none;border-bottom:3px solid transparent;background:none}
+nav.tabs button[aria-selected=true]{border-bottom-color:var(--copper)}
+nav.tabs button:hover{background:none;color:var(--copper)}
+.tab{padding:16px 0}
+table{border-collapse:collapse;font:13px var(--mono)}td,th{border-bottom:1px solid var(--line);padding:4px 10px;text-align:left}
+#pareto svg{width:100%;max-width:760px;background:var(--card);border:1px solid var(--line)}
+#pareto .gl{stroke:var(--line)}#pareto .lim{stroke:var(--copper);stroke-dasharray:3 3}
+#pareto .ax{font:11px var(--mono);fill:var(--mute)}
+#pareto .pt text{font:11px var(--mono);fill:var(--ink)}
+#pareto .pt circle{fill:var(--blue)}#pareto .pt.baseline circle{fill:var(--mute)}#pareto .pt.filtered circle{fill:var(--gold)}
+.cap{font-size:12px;color:var(--mute);max-width:90ch}
+#arch svg{max-width:760px;width:100%}
+#arch rect{fill:var(--card);stroke:var(--line)}#arch .active rect{stroke:var(--copper);stroke-width:2}
+#arch .absent rect{stroke-dasharray:4 3;fill:none}#arch text{font:12px var(--body);fill:var(--ink)}#arch .absent text{fill:var(--mute)}
+#arch line{stroke:var(--mute)}
+footer{padding:12px 28px 28px;font-size:12px;color:var(--mute)}
+@media (max-width:760px){main{grid-template-columns:1fr}header{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>ASCENT lab<small>real PICO checkpoints, running in your browser</small></h1>
+  <p class="lede">Pick a checkpoint and watch it act in the GridWorld. Every decision comes from the selected .pico file's weights, checked against its SHA-256 when loaded. The bar below draws the bytes this agent needs to scale.</p>
+  <div id="ruler" aria-label="Byte map of the selected agent"></div>
+  <div id="rulerText"></div>
+  <p id="rulerNote"></p>
+</header>
+<main>
+<aside>
+  <h2>Agent</h2>
+  <label for="modelA">Checkpoint</label><select id="modelA"></select>
+  <label for="modelB">Compare with</label><select id="modelB"></select>
+  <label for="filter">Sensory filter (applies to both)</label><select id="filter"></select>
+  <label for="import">Load a .pico file</label><input id="import" type="file" accept=".pico">
+  <p id="importMsg" class="note"></p>
+  <h2 style="margin-top:22px">World</h2>
+  <label for="layout">Layout (dev split)</label><select id="layout"></select>
+  <label for="noise">Map-bit noise <span id="noiseVal"></span></label><input id="noise" type="range" min="0" max="30" step="0.5" value="0">
+  <p class="note">Noise here comes from a browser random stream, so runs are not identical to the Python benchmark numbers.</p>
+  <label for="speed">Playback delay (ms)</label><input id="speed" type="range" min="20" max="600" value="160">
+  <div class="row"><button id="step">Step</button><button id="play">Play</button><button id="reset">Reset</button></div>
+  <label for="scrub">Replay</label><input id="scrub" type="range" min="0" max="0" value="0">
+</aside>
+<section>
+  <div class="panels">
+    <div class="panel" id="panelA"><div class="title"></div><div class="status"></div><canvas width="390" height="390"></canvas>
+      <div class="views"><div>Raw view<div class="view raw"></div></div><div>Policy input<div class="view filt"></div></div></div>
+      <div class="note">Action logits</div><div class="logits"></div><div class="note">Recurrent state</div><div class="hidden"></div><div class="gate"></div></div>
+    <div class="panel" id="panelB" hidden><div class="title"></div><div class="status"></div><canvas width="390" height="390"></canvas>
+      <div class="views"><div>Raw view<div class="view raw"></div></div><div>Policy input<div class="view filt"></div></div></div>
+      <div class="note">Action logits</div><div class="logits"></div><div class="note">Recurrent state</div><div class="hidden"></div><div class="gate"></div></div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button data-tab="tBench" aria-selected="true">Benchmark</button><button data-tab="tPareto" aria-selected="false">Bytes vs success</button>
+    <button data-tab="tArch" aria-selected="false">Architecture</button><button data-tab="tMem" aria-selected="false">Memory audit</button>
+  </nav>
+  <div class="tab" id="tBench">
+    <p class="note">Runs the selected checkpoints on the first N embedded layouts with the current filter and noise.</p>
+    <div class="row" style="max-width:420px"><input id="benchN" type="number" min="8" max="256" value="64" aria-label="Number of layouts"><button id="benchRun">Run benchmark</button><button id="export">Export results</button></div>
+    <div id="benchOut" style="margin-top:12px"></div>
+    <table style="margin-top:12px"><thead><tr><th>Checkpoint</th><th>Filter</th><th>Noise</th><th>All collected</th></tr></thead><tbody id="history"></tbody></table>
+  </div>
+  <div class="tab" id="tPareto" hidden><div id="pareto"></div></div>
+  <div class="tab" id="tArch" hidden><div id="arch">__ARCH_SVG__</div>
+    <p class="cap">Solid outlines: implemented and selectable here. Dashed: specified in the ASCENT design but not implemented in this release (see reports/LIMITATIONS.md). Predictive memory and cognitive microcircuits therefore have no toggle.</p></div>
+  <div class="tab" id="tMem" hidden>__MEMORY_TABLE__</div>
+</section>
+</main>
+<footer>SONAPSE-PICO-ASCENT · <span id="build"></span> · Teacher by Kai Piper (SONAPSE-PICO, MIT). Gate algorithm after Gemini 4 Argon; sparse C layout after GPT-6.2 Astra; packed C runtime by Gemini 4 Neon (MIT). See docs/CONTRIBUTIONS.md.</footer>
+<script>__CORE_JS__</script>
+<script>window.ASCENT_DATA = __DATA_JSON__;</script>
+<script>__APP_JS__</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{
+ "file": "ascent_core28_5k.pico",
+ "bytes": 4888,
+ "kib": 4.773,
+ "sha256": "89bffac63bdcbe52fb4a35d40748ed0b3c07f5fd7c75293870d43aceb2f84453",
+ "format": "pico v1",
+ "hidden": 28,
+ "params": 7256,
+ "byte_breakdown": {
+  "format": "pico v1",
+  "total": 4888,
+  "fixed_header": 12,
+  "json_header": 608,
+  "header_padding": 4,
+  "tensor_data": 3886,
+  "scales": 344,
+  "payload_alignment_padding": 2,
+  "checksum": 32,
+  "tensors": {
+   "w_ih": {
+    "dtype": "i4",
+    "shape": [
+     84,
+     55
+    ],
+    "data": 2310,
+    "scales": 168
+   },
+   "w_hh": {
+    "dtype": "i4",
+    "shape": [
+     84,
+     28
+    ],
+    "data": 1176,
+    "scales": 168
+   },
+   "b_ih": {
+    "dtype": "f16",
+    "shape": [
+     1,
+     84
+    ],
+    "data": 168,
+    "scales": 0
+   },
+   "b_hh": {
+    "dtype": "f16",
+    "shape": [
+     1,
+     84
+    ],
+    "data": 168,
+    "scales": 0
+   },
+   "head_w": {
+    "dtype": "i4",
+    "shape": [
+     4,
+     28
+    ],
+    "data": 56,
+    "scales": 8
+   },
+   "head_b": {
+    "dtype": "f16",
+    "shape": [
+     1,
+     4
+    ],
+    "data": 8,
+    "scales": 0
+   }
+  }
+ },
+ "training": null
+}

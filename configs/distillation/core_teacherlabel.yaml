@@ -1,0 +1,13 @@
+# ASCENT-CORE screening config: GRU-28, PICO v1, INT4 weights + f16 biases (4,888 bytes)
+hidden: 28
+format: v1
+label: teacher
+w_ce: 1.0
+w_kd: 1.0
+init: causal_ridge
+rounds: 6
+episodes_per_round: 768
+epochs: 12
+qat_from_round: 3
+train_noise: [0.0]
+dev_n: 256

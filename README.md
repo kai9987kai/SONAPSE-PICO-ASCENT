@@ -1,0 +1,115 @@
+# SONAPSE-PICO-ASCENT
+
+A reproducible research platform for **ultra-compact recurrent GridWorld agents**. It covers four things:
+* exact reproduction of the PICO-1 teacher (129,896 B) and Argon's 4,572 B student;
+* a distillation ladder from 444 B to 9.8 KB;
+* a sensory consensus filter compressed from 4,112 B to 548 B with no measured loss;
+* a parity-verified C99 runtime, a browser lab, and a statistics-first evidence trail.
+
+> **Status: v0.1 research release.** Each model is a single training seed. Read [reports/LIMITATIONS.md](reports/LIMITATIONS.md) before quoting numbers.
+
+## Results (locked final split, 4,096 unseen layouts; opened only after the finalists were frozen)
+
+| Model | File bytes | Clean | 5% flip noise + 548 B gate |
+|---|---:|---:|---:|
+| `ascent_pico4_512` (GRU-4, v2 INT3) | 444 | 25.0% | 22.0% |
+| `ascent_nano9_1k` (GRU-9, v2 INT3) | 955 | 35.1% | 27.6% |
+| `ascent_micro14_2k5` (GRU-14, v1 INT4) | 2,480 | **60.5%** | 50.5% |
+| Argon student (historical, not redistributed) | 4,572 | 52.1% | 41.6% |
+| **`ascent_core28_5k`** (GRU-28, v1 INT4) | 4,888 | **67.7%** | **56.8%** |
+| `ascent_core28n_5k` (noise-aware) | 4,888 | 63.6% | 50.7% (36.3% with no filter) |
+| `ascent_plus52_10k` (GRU-52, v2 INT4) | 9,774 | 74.5% | 61.9% |
+| PICO-1 teacher | 129,896 | 80.1% | 69.7% |
+
+* `ascent_core28_5k` beats the historical sub-5 KB student by **+15.6 pp [+13.8, +17.4]** (paired McNemar p≈1e-61).
+* `ascent_micro14_2k5` beats it at **54% of the bytes**.
+* The compact gate (548 B of state) gives outcomes identical to the original 4,112 B gate on the teacher at every noise level tested.
+
+Full write-up: [reports/EXECUTIVE_SUMMARY.md](reports/EXECUTIVE_SUMMARY.md) and [reports/SCIENTIFIC_REPORT.md](reports/SCIENTIFIC_REPORT.md).
+
+## Layout
+
+```
+src/ascent/        Python package: env, corruption, experts, policy, filters, PICO v1/v2, train, campaign, evaluate,
+                   benchmark, ablate, audit_memory, report, publish, runtime/{build,verify}
+runtimes/c99/      C99 runtime: vendored sonapse-pico-c99 (MIT, patched), ASCE filters, PICO v2 loader, CLI
+web/               single-file browser lab (web/index.html), built by scripts/build_web.py
+configs/           distillation recipes and campaign profiles
+models/            baselines/ (teacher; the student is downloaded by hash), students/, finalists/
+evidence/          metrics (JSON and Parquet), ablations, manifests (ledger, FREEZE.json)
+reports/           narrative reports; reports/generated/ holds the tables made from evidence
+docs/              sources, provenance, contributions, PICO v2 spec, model and dataset cards
+```
+
+## Quick start
+
+POSIX:
+
+```sh
+python -m pip install -r requirements.txt
+export PYTHONPATH=src
+python -m ascent.reproduce --baseline all     # fetches the baselines by SHA-256, checks every historical count
+python -m pytest -q
+python -m pip install ziglang                 # C compiler when no gcc/clang is available
+python -m ascent.runtime.build --tags c548 c292 c100 orig
+python -m ascent.runtime.verify               # Python vs C parity
+python scripts/build_web.py                   # then open web/index.html
+```
+
+PowerShell:
+
+```powershell
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+python -m ascent.reproduce --baseline all
+python -m pytest -q
+python -m pip install ziglang
+python -m ascent.runtime.build --tags c548 c292 c100 orig
+python -m ascent.runtime.verify
+python scripts/build_web.py
+```
+
+### Train, select, evaluate
+
+```sh
+python -m ascent.train --config configs/distillation/core.yaml --seed 0 --out models/students/my.pico
+python -m ascent.campaign --profile pilot --resume --workers 4          # resumable, ledgered, disk/RAM guarded
+python -m ascent.evaluate --suite validation --n 512 --noise 0 0.05 --agents teacher models/students/my.pico+asce_c548
+python -m ascent.ablate --campaign standard --skip-train
+python -m ascent.benchmark --split public_test --n 256
+python -m ascent.audit_memory --model models/finalists/ascent_core28_5k.pico
+python -m ascent.report                                                 # regenerates reports/generated/*.md
+```
+
+Agent specs take the form `policy[+filter]`:
+* **policy:** `teacher`, `student`, `expert`, `random`, `heuristic`, `oracle` (privileged; reference only), or a path to a `.pico` file.
+* **filter:** `asce_original`, `asce_c1060`, `asce_c548`, `asce_c420`, `asce_c292`, `asce_c164` or `asce_c100`.
+
+### Evaluation splits
+
+| Split | Seeds | Use |
+|---|---|---|
+| train | 10,000–900,000 | training only |
+| dev | 1,000,000+512 | checkpoint selection |
+| validation | 1,500,000+1,024 | finalist selection |
+| public_test | 2,600,000+2,048 | reporting |
+| ood | 2,700,000+1,024 | variant worlds |
+| locked_final | 3,200,000+4,096 | refused unless `evidence/manifests/FREEZE.json` lists the model's SHA-256 |
+
+## Integrity rules followed
+
+* No privileged information is used at inference. The oracle is a reference only.
+* Seeds were not chosen after the fact. Finalists were frozen by a rule written before any test evaluation; see `FREEZE.json`.
+* Reproduced, new, provisional and not-done results are labelled separately.
+* Model size is kept apart from memory; see [reports/MEMORY_AUDIT.md](reports/MEMORY_AUDIT.md).
+* Argon's student states no licence. It is fetched by hash for comparison and never redistributed. The gate was re-implemented and verified for parity.
+* No paid compute was used. Everything ran on one laptop CPU.
+
+## Licence and attribution
+
+MIT (see [LICENSE](LICENSE)). The PICO-1 teacher and `sonapse-pico-c99` are MIT, from SONAPSE-PICO. Argon's gate and student method are credited in [docs/CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md) and [docs/SOURCE_PROVENANCE.json](docs/SOURCE_PROVENANCE.json). To cite this work, see [CITATION.cff](CITATION.cff).
+
+## Hugging Face
+
+* Models: [Kai9987kai/SONAPSE-PICO-ASCENT](https://huggingface.co/Kai9987kai/SONAPSE-PICO-ASCENT)
+* Evidence: [Kai9987kai/SONAPSE-PICO-ASCENT-Evidence](https://huggingface.co/datasets/Kai9987kai/SONAPSE-PICO-ASCENT-Evidence)
