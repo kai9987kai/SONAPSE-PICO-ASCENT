@@ -109,7 +109,7 @@
  },
  "filter_reference": {
   "path": "third_party/argon/ego_consensus_eval.py",
-  "sha256": "e6957bdf2207870d8a38684cd9f83fcb2958feef0760ce809a38de400dd8c16b",
+  "sha256": "53d5e6d4d36db066a33058ccd2952f9881bbc426576d2932e40a7a9c1fc10bf2",
   "source": "vendored (CC0-1.0 OR MIT)"
  },
  "filtered_steps": {
@@ -119,7 +119,7 @@
   "vectors": 18101,
   "vectors_equal": 18101
  },
- "generated": "2026-12-03T21:01:25Z",
+ "generated": "2026-12-03T21:23:45Z",
  "historical_counts": {
   "detail": {
    "student": {
@@ -183,10 +183,10 @@
   "total": 13
  },
  "repository": {
-  "commit": "8ea27f18e6a37a1e67f2dd2cc90314b4fa1bfbfd",
+  "commit": "977b45ffc190e7f953396e691a51e7224ab0ef94",
   "dirty": true
  },
- "sha256_of_body": "45dc17c3bc5061097c2997c3eb3e9d351f71e65b408ee52b77722a4c4470464d",
+ "sha256_of_body": "360dc70c76935b5d2b885d64eb03aadd1a7403d53dae6fc86f13db37aebfa8a6",
  "splits": {
   "dev": {
    "start": 1000000,

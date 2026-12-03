@@ -72,7 +72,8 @@
    "ego_consensus_eval.py",
    "sub5kb_distill_eval.py"
   ],
-  "scripts": "SPDX header present inside both scripts at village-world HEAD 3a97adb; vendored in third_party/argon/ (sha256 e6957bdf... and 9a03f47e...)",
+  "scripts": "SPDX header present inside both scripts at village-world HEAD 3a97adb; vendored in third_party/argon/ (sha256 53d5e6d4... and 64ec3341...)",
   "model": "declared by name for vendoring into this repository, but the declaration's hash (0003711d...) matches no published file. NOT vendored pending clarification; download-by-hash (823a94f9...) unchanged."
- }
+ },
+ "hash_correction_note": "Hash correction (2026-12-03, before any push): SHA-256 values first recorded here were computed on a Windows working copy checked out with core.autocrlf=true, i.e. over CRLF line endings. They are replaced by the hashes of the canonical upstream bytes (LF; identical to `git show <commit>:<path> | sha256sum`). The vendored trees are now marked -text in .gitattributes so they stay byte-exact on every platform. File contents were never different from upstream."
 }

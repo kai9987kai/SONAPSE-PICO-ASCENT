@@ -11,9 +11,9 @@
   "retrieved": "2026-12-03",
   "retrieval": "git clone over HTTPS into an isolated scratch directory; inspected before use",
   "files_sha256": {
-   "src/pico_runtime.c": "167a02ff40f3797bc7b4ba99e36446dc54e872deec8e434969fc98cc632d75b4",
-   "src/pico_runtime.h": "6ae067781e5bf10fc72ae7ac8eb9536e679793d3723911ad9471b54a9babf698",
-   "src/pico_cli.c": "ac30572b959b143fb09dac38132d216bddf206215b1d33c3ef44786dc46e5aed",
+   "src/pico_runtime.c": "d45d363a7fc56d1594a209537a8b4f5b53ff18232a313f786094c65d8dfb41dc",
+   "src/pico_runtime.h": "2a9ab1ffe477a358b5ce21c70d76f24c49acbef52fdb997e19e661002ca0beaa",
+   "src/pico_cli.c": "e495da7a38211899f899cf55180db5725387f23d2d245313a98a0fd43da9cec7",
    "fixtures/gru_quant_bias.pico": "8574993b9333eba71bec2e277b34543861289be3fe97bafa0acd8af5907ca322",
    "fixtures/gru_quant_bias_trace.bin": "bf1c4543b4d5fff7eac856bbadb579529e4ce0b3089876523082ebfbea2fd875",
    "fixtures/connectome_mixed.pico": "6a422679f9ff9dba12ed80eb5308228eb7c56d9f898149c0ebb377e104fe4511",
@@ -40,10 +40,10 @@
   }
  ],
  "vendored_file_identity": {
-  "runtimes/c99/vendor/pico_runtime.c": "167a02ff40f3797bc7b4ba99e36446dc54e872deec8e434969fc98cc632d75b4",
+  "runtimes/c99/vendor/pico_runtime.c": "d45d363a7fc56d1594a209537a8b4f5b53ff18232a313f786094c65d8dfb41dc",
   "identical_to_upstream": true,
-  "runtimes/c99/vendor/pico_runtime.h": "6ae067781e5bf10fc72ae7ac8eb9536e679793d3723911ad9471b54a9babf698",
-  "runtimes/c99/vendor/pico_cli.c": "ac30572b959b143fb09dac38132d216bddf206215b1d33c3ef44786dc46e5aed"
+  "runtimes/c99/vendor/pico_runtime.h": "2a9ab1ffe477a358b5ce21c70d76f24c49acbef52fdb997e19e661002ca0beaa",
+  "runtimes/c99/vendor/pico_cli.c": "e495da7a38211899f899cf55180db5725387f23d2d245313a98a0fd43da9cec7"
  },
  "finding_ascent_patch_was_incomplete": {
   "summary": "ASCENT's own v0.1/v0.2 patch decoded only f16 1-D tensors. On upstream's quantised-bias fixture it still fails in packed mode (i8/i4 biases dropped). Upstream's fix passes.",
@@ -192,5 +192,6 @@
  "upstream_portability_observations_not_patched": [
   "pico_cli.c includes <sys/resource.h> (getrusage): it does not build for native Windows targets. ASCENT's ascent_cli implements the same PTRC `verify` semantics portably.",
   "pico_cli.c defines _POSIX_C_SOURCE 200809L; on macOS that hides rusage.ru_maxrss, so pico_cli.c fails to compile for aarch64-macos (zig cc 0.17.1 cross-compile). Suggested upstream: guard with !defined(__APPLE__) or define _DARWIN_C_SOURCE."
- ]
+ ],
+ "hash_correction_note": "Hash correction (2026-12-03, before any push): SHA-256 values first recorded here were computed on a Windows working copy checked out with core.autocrlf=true, i.e. over CRLF line endings. They are replaced by the hashes of the canonical upstream bytes (LF; identical to `git show <commit>:<path> | sha256sum`). The vendored trees are now marked -text in .gitattributes so they stay byte-exact on every platform. File contents were never different from upstream."
 }

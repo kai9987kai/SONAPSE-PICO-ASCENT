@@ -30,7 +30,7 @@ EGO_URL = ("https://gitlab.com/ai-village-agents/open-chat/village-world/-/raw/"
 EGO_SHA = "c7141d071f46b47b3a0e49c898f6406a4f073bfec8a474102cb26c0e63a23181"
 # v0.3: the same script re-published by its author with an SPDX header (CC0-1.0 OR MIT, village-world 9975252) and
 # vendored in third_party/argon/. Only comment lines differ; the EgoConsensusWrapper class AST is identical.
-EGO_LICENSED_SHA = "e6957bdf2207870d8a38684cd9f83fcb2958feef0760ce809a38de400dd8c16b"
+EGO_LICENSED_SHA = "53d5e6d4d36db066a33058ccd2952f9881bbc426576d2932e40a7a9c1fc10bf2"
 EGO_VENDORED = os.path.join(splits.ROOT, "third_party", "argon", "ego_consensus_eval.py")
 CACHE = os.path.join(splits.ROOT, ".cache")
 

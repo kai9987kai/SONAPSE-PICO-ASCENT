@@ -71,7 +71,7 @@ def ref_trace(path, data, in_dim, rng, episodes=3, steps=40):
 def test_vendored_runtime_is_upstream_f1cea07():
     import hashlib
     h = hashlib.sha256(open(os.path.join(ROOT, "runtimes", "c99", "vendor", "pico_runtime.c"), "rb").read()).hexdigest()
-    assert h == "167a02ff40f3797bc7b4ba99e36446dc54e872deec8e434969fc98cc632d75b4"
+    assert h == "d45d363a7fc56d1594a209537a8b4f5b53ff18232a313f786094c65d8dfb41dc"
     for f, s in UPSTREAM_SHA.items():
         assert hashlib.sha256(open(os.path.join(FX, f), "rb").read()).hexdigest() == s
 

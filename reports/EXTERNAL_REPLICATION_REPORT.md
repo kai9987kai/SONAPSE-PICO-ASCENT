@@ -34,8 +34,8 @@
 ## Licence and artifacts
 * **Declared licence:** `CC0-1.0 OR MIT`, for `model_sub5kb.pico`, `ego_consensus_eval.py` and `sub5kb_distill_eval.py`.
 * **Scripts:** both carry in-file SPDX headers at village-world HEAD. They are vendored unmodified in `third_party/argon/`:
-  * `e6957bdf…`
-  * `9a03f47e…`
+  * `53d5e6d4…`
+  * `64ec3341…`
 * **Student model: not vendored.** The licence identifies the file by a hash that matches no published file.
   * Reproduction still downloads `823a94f9…` by hash, or reads it from a local file or cache.
   * The file is gitignored and excluded from publishing.

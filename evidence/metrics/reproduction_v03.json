@@ -328,7 +328,7 @@
  "filter_reference": {
   "source": "vendored (CC0-1.0 OR MIT)",
   "path": "third_party/argon/ego_consensus_eval.py",
-  "sha256": "e6957bdf2207870d8a38684cd9f83fcb2958feef0760ce809a38de400dd8c16b"
+  "sha256": "53d5e6d4d36db066a33058ccd2952f9881bbc426576d2932e40a7a9c1fc10bf2"
  },
  "filter_parity": [
   {
