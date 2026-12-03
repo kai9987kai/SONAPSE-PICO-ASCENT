@@ -1,0 +1,127 @@
+{
+ "bytes": 955,
+ "sha256": "6e2cfc0266ba8185b9df8f1fdb1a1eb18a205899ddbf5f8cd2dea97b6cd9f53c",
+ "best_round": 6,
+ "history": [
+  {
+   "round": 0,
+   "dev_clean": 0.06640625,
+   "dev_noise": 0.12109375,
+   "score": 0.06640625,
+   "bytes": 955,
+   "qat": false,
+   "t": 174.93005967140198
+  },
+  {
+   "round": 1,
+   "dev_clean": 0.3359375,
+   "dev_noise": 0.109375,
+   "score": 0.3359375,
+   "bytes": 955,
+   "qat": false,
+   "t": 266.76450991630554
+  },
+  {
+   "round": 2,
+   "dev_clean": 0.25390625,
+   "dev_noise": 0.08203125,
+   "score": 0.25390625,
+   "bytes": 955,
+   "qat": false,
+   "t": 388.231493473053
+  },
+  {
+   "round": 3,
+   "dev_clean": 0.046875,
+   "dev_noise": 0.0234375,
+   "score": 0.046875,
+   "bytes": 955,
+   "qat": false,
+   "t": 551.467120885849
+  },
+  {
+   "round": 4,
+   "dev_clean": 0.3828125,
+   "dev_noise": 0.12890625,
+   "score": 0.3828125,
+   "bytes": 955,
+   "qat": true,
+   "t": 749.7518608570099
+  },
+  {
+   "round": 5,
+   "dev_clean": 0.40625,
+   "dev_noise": 0.12109375,
+   "score": 0.40625,
+   "bytes": 955,
+   "qat": true,
+   "t": 928.4764862060547
+  },
+  {
+   "round": 6,
+   "dev_clean": 0.44140625,
+   "dev_noise": 0.14453125,
+   "score": 0.44140625,
+   "bytes": 955,
+   "qat": true,
+   "t": 1112.5713860988617
+  },
+  {
+   "round": 7,
+   "dev_clean": 0.36328125,
+   "dev_noise": 0.12109375,
+   "score": 0.36328125,
+   "bytes": 955,
+   "qat": true,
+   "t": 1248.8529806137085
+  }
+ ],
+ "config": {
+  "hidden": 9,
+  "format": "v2",
+  "bits": {
+   "w_ih": 3,
+   "w_hh": 3,
+   "head_w": 3,
+   "b_ih": 16,
+   "b_hh": 16,
+   "head_b": 16
+  },
+  "budget_bytes": 1000,
+  "init": "causal_ridge",
+  "init_rank": "causal_logit",
+  "label": "expert",
+  "w_ce": 1.0,
+  "w_kd": 0.5,
+  "kd_T": 2.0,
+  "rounds": 8,
+  "episodes_per_round": 1024,
+  "beta0": 1.0,
+  "beta_decay": 0.5,
+  "train_noise": [
+   0.0
+  ],
+  "epochs": 10,
+  "lr": 0.003,
+  "batch": 64,
+  "qat_from_round": 4,
+  "dev_n": 256,
+  "dev_noise": 0.05,
+  "dev_metric_weights": {
+   "clean": 1.0,
+   "noise": 0.0
+  },
+  "max_dataset_episodes": 8000,
+  "qat": true,
+  "variant": "default",
+  "init_from": null,
+  "w_pred": 0.0,
+  "ewc_lambda": 0.0,
+  "ewc_variant": "default",
+  "replay_frac": 0.0,
+  "dev_variants": null
+ },
+ "train_seed": 2,
+ "wall_s": 1248.8529806137085,
+ "params": 1822
+}

@@ -28,6 +28,23 @@ These are tiny GRU policies for the SONAPSE-PICO 13×13 GridWorld (55-dimensiona
 
 For comparison, the historical 4,572 B student (not included; no licence) scores 52.1% clean on the same split.
 
+**Training-seed replicates.** Seeds 1 and 2 of every recipe are in `students/*_s1.pico` and `*_s2.pico`, frozen before testing. Seed means on locked final, clean:
+
+| Recipe | Mean ± sd |
+|---|---|
+| plus52 | 75.8 ± 1.2% |
+| core28 | 68.0 ± 0.8% |
+| core28n | 61.5 ± 2.5% |
+| micro14 | 57.1 ± 3.9% |
+| nano9 | 37.5 ± 3.2% |
+| pico4 | 17.0 ± 6.9% |
+
+The seed-0 files above are often the best seed. Quote the means.
+
+`students/` also holds:
+* MPMC students (`mpmc28_s*.pico`, plus a 1,000 B INT4 predictive head in `*.mpmc.npz`);
+* continual-learning students (`cl_dense_{naive,ewc,replay}_s*.pico`).
+
 `students/` holds every pilot-campaign model and its training record (`*.pico.json`).
 
 ## Usage
@@ -42,7 +59,7 @@ C99: build `runtimes/c99` (`python -m ascent.runtime.build`), then `ascent_cli i
 
 ## Intended use and limits
 
-These models are research artefacts for studying compression and robustness in a toy environment. They are not for control of real systems. Each model comes from one training seed, and the training environment is a single synthetic family. The sensory gate assumes a static map. v2 models are dequantised to FP32 by the current C runtime. Full details are in `reports/LIMITATIONS.md` in the evidence dataset.
+These models are research artefacts for studying compression and robustness in a toy environment. They are not for control of real systems. Each finalist recipe has three training seeds, and training uses a single synthetic family. Other families are evaluated zero-shot only. The sensory gate assumes a static map. v2 models are dequantised to FP32 by the current C runtime. Full details are in `reports/LIMITATIONS.md` in the evidence dataset.
 
 ## Training
 

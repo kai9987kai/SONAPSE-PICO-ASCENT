@@ -1,0 +1,146 @@
+# ASCENT extensions: MPMC predictive head (3 training seeds) and continual learning default -> dense
+# (start: frozen ascent_core28_5k; arms naive / EWC / replay; 3 fine-tuning seeds each). All runs are reported.
+experiments:
+- id: mpmc28_s0
+  config: configs/distillation/ladder.yaml
+  seed: 0
+  priority: 1
+  set:
+    w_pred: 0.5
+- id: mpmc28_s1
+  config: configs/distillation/ladder.yaml
+  seed: 1
+  priority: 1
+  set:
+    w_pred: 0.5
+- id: mpmc28_s2
+  config: configs/distillation/ladder.yaml
+  seed: 2
+  priority: 1
+  set:
+    w_pred: 0.5
+- id: cl_dense_naive_s0
+  config: configs/distillation/ladder.yaml
+  seed: 0
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: &id001
+    - default
+    - dense
+- id: cl_dense_ewc_s0
+  config: configs/distillation/ladder.yaml
+  seed: 0
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+    ewc_lambda: 2000.0
+- id: cl_dense_replay_s0
+  config: configs/distillation/ladder.yaml
+  seed: 0
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+    replay_frac: 0.25
+- id: cl_dense_naive_s1
+  config: configs/distillation/ladder.yaml
+  seed: 1
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+- id: cl_dense_ewc_s1
+  config: configs/distillation/ladder.yaml
+  seed: 1
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+    ewc_lambda: 2000.0
+- id: cl_dense_replay_s1
+  config: configs/distillation/ladder.yaml
+  seed: 1
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+    replay_frac: 0.25
+- id: cl_dense_naive_s2
+  config: configs/distillation/ladder.yaml
+  seed: 2
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+- id: cl_dense_ewc_s2
+  config: configs/distillation/ladder.yaml
+  seed: 2
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+    ewc_lambda: 2000.0
+- id: cl_dense_replay_s2
+  config: configs/distillation/ladder.yaml
+  seed: 2
+  priority: 2
+  set:
+    init_from: models/finalists/ascent_core28_5k.pico
+    variant: dense
+    ewc_variant: default
+    rounds: 4
+    episodes_per_round: 512
+    epochs: 6
+    qat_from_round: 0
+    dev_variants: *id001
+    replay_frac: 0.25

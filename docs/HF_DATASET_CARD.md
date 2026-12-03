@@ -45,4 +45,11 @@ Layouts are regenerated deterministically from seeds by the GridWorld in the cod
 
 ## Caveats
 
-Every model is a single training seed. Confidence intervals cover layout sampling only. See `reports/LIMITATIONS.md`.
+Each finalist recipe has 3 training seeds (`metrics/eval_replicates_*`). The pilot-ladder ablations are single-seed. Confidence intervals cover layout sampling. See `reports/LIMITATIONS.md` and `reports/REPLICATES_REPORT.md`.
+
+Also included as v0.2 evidence:
+
+* `metrics/eval_family_*` for environment families B, D, E, F and G;
+* `metrics/eval_mpmc_*` and `mpmc_conf.json` for the MPMC gate;
+* `metrics/eval_continual_*` for continual learning;
+* `metrics/extensions_summary.json`, which summarises all of these.

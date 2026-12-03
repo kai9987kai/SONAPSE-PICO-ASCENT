@@ -11,11 +11,12 @@ from .env import VARIANTS, GridWorld
 
 
 def make_envs(seeds, variant="default", noise=0.0, corr=None, p=0.0):
-    kw = dict(VARIANTS[variant])
-    envs = []
-    for s in seeds:
-        envs.append(GridWorld(int(s), noise=noise, corruption=C.make(corr, p), **kw))
-    return envs
+    from .families import FAMILIES
+    if variant in FAMILIES:
+        cls, kw, _ = FAMILIES[variant]
+    else:
+        cls, kw = GridWorld, VARIANTS[variant]
+    return [cls(int(s), noise=noise, corruption=C.make(corr, p), **dict(kw)) for s in seeds]
 
 
 def run(policy, seeds, variant="default", noise=0.0, corr=None, p=0.0, record_actions=False, record_obs=False):
@@ -57,6 +58,8 @@ def run(policy, seeds, variant="default", noise=0.0, corr=None, p=0.0, record_ac
         "success": np.array([e.success for e in envs], bool),
         "collected": np.array([e.collected for e in envs]),
         "n_res": np.array([e.n_res for e in envs]),
+        "coverage": np.array([getattr(e, "coverage", np.nan) for e in envs], float),
+        "died": np.array([getattr(e, "dead", False) for e in envs], bool),
         "steps": np.array([e.t for e in envs]),
         "fingerprint": [e.fingerprint() for e in envs],
         "decisions": decisions,

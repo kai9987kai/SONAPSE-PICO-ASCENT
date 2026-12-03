@@ -6,7 +6,7 @@ A reproducible research platform for **ultra-compact recurrent GridWorld agents*
 * a sensory consensus filter compressed from 4,112 B to 548 B with no measured loss;
 * a parity-verified C99 runtime, a browser lab, and a statistics-first evidence trail.
 
-> **Status: v0.1 research release.** Each model is a single training seed. Read [reports/LIMITATIONS.md](reports/LIMITATIONS.md) before quoting numbers.
+> **Status: v0.2 research release.** Each finalist recipe has 3 training seeds, and the table below shows the frozen seed-0 models. Quote the seed means in [reports/REPLICATES_REPORT.md](reports/REPLICATES_REPORT.md). Read [reports/LIMITATIONS.md](reports/LIMITATIONS.md) before quoting numbers.
 
 ## Results (locked final split, 4,096 unseen layouts; opened only after the finalists were frozen)
 
@@ -21,9 +21,14 @@ A reproducible research platform for **ultra-compact recurrent GridWorld agents*
 | `ascent_plus52_10k` (GRU-52, v2 INT4) | 9,774 | 74.5% | 61.9% |
 | PICO-1 teacher | 129,896 | 80.1% | 69.7% |
 
-* `ascent_core28_5k` beats the historical sub-5 KB student by **+15.6 pp [+13.8, +17.4]** (paired McNemar p≈1e-61).
-* `ascent_micro14_2k5` beats it at **54% of the bytes**.
+* `ascent_core28_5k` beats the historical sub-5 KB student by **+15.6 pp [+13.8, +17.4]** (paired McNemar p≈1e-61). This replicates on all 3 training seeds (seed mean 68.0 ± 0.8%).
+* `ascent_micro14_2k5` usually beats it at **54% of the bytes** (2 of 3 training seeds; seed mean 57.1 ± 3.9%).
 * The compact gate (548 B of state) gives outcomes identical to the original 4,112 B gate on the teacher at every noise level tested.
+
+Also in v0.2:
+* environment families B, D, E, F and G as zero-shot transfer tests (`src/ascent/families.py`);
+* an MPMC predictive memory core with a prediction-error gate (`src/ascent/mpmc.py`);
+* a continual-learning protocol comparing naive, EWC and replay.
 
 Full write-up: [reports/EXECUTIVE_SUMMARY.md](reports/EXECUTIVE_SUMMARY.md) and [reports/SCIENTIFIC_REPORT.md](reports/SCIENTIFIC_REPORT.md).
 
@@ -79,6 +84,10 @@ python -m ascent.ablate --campaign standard --skip-train
 python -m ascent.benchmark --split public_test --n 256
 python -m ascent.audit_memory --model models/finalists/ascent_core28_5k.pico
 python -m ascent.report                                                 # regenerates reports/generated/*.md
+python -m ascent.campaign --profile replicates --workers 6              # training seeds 1-2 of every finalist
+python -m ascent.campaign --profile extensions --workers 6              # MPMC + continual learning
+python experiments/extensions_eval.py freeze|replicates|mpmc|continual|summary
+python -m ascent.evaluate --suite ood --n 512 --variant survival        # families: narrow survival explore keydoor continuous
 ```
 
 Agent specs take the form `policy[+filter]`:

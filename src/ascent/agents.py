@@ -62,7 +62,17 @@ def make(spec: str, seed=0):
         p = pol if os.path.isabs(pol) else os.path.join(splits.ROOT, pol)
         a = GRUAgent.from_file(p, os.path.splitext(os.path.basename(pol))[0])
     if filt:
-        return FilteredAgent(a, make_filter(filt))
+        parts = filt.split(",")
+        mp = [x for x in parts if x.startswith("mpmc")]
+        rest = [x for x in parts if not x.startswith("mpmc")]
+        pre = make_filter(rest[0]) if rest else None
+        if mp:
+            from .mpmc import MPMCAgent, load_head
+            p = pol if os.path.isabs(pol) else os.path.join(splits.ROOT, pol)
+            w = mp[0].startswith("mpmcw")
+            conf = int(mp[0][5 if w else 4:] or 90) / 100
+            return MPMCAgent(a, load_head(p), conf=conf, pre=pre, walls_only=w)
+        return FilteredAgent(a, pre)
     return a
 
 
@@ -76,6 +86,9 @@ def describe(spec):
         d.update({"model_bytes": os.path.getsize(p), "sha256": pico.sha256_file(p), "params": pico.param_count(t),
                   "hidden": int(t["w_hh"].shape[1]), "format": hdr.get("format", "pico v1")})
     if filt:
-        f = make_filter(filt)
-        d["filter_state_bytes"] = f.state_bytes
+        rest = [x for x in filt.split(",") if not x.startswith("mpmc")]
+        d["filter_state_bytes"] = make_filter(rest[0]).state_bytes if rest else 0
+        if "mpmc" in filt and path:
+            from .mpmc import head_bytes
+            d["mpmc_head_bytes"] = head_bytes(p)
     return d

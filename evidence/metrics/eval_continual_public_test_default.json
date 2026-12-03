@@ -1,0 +1,332 @@
+{
+ "suite": "public_test",
+ "split_version": "ascent-splits-v1",
+ "seeds": [
+  2600000,
+  2602047
+ ],
+ "agents": [
+  {
+   "spec": "models/finalists/ascent_core28_5k.pico",
+   "model_bytes": 4888,
+   "sha256": "89bffac63bdcbe52fb4a35d40748ed0b3c07f5fd7c75293870d43aceb2f84453",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_naive_s0.pico",
+   "model_bytes": 4888,
+   "sha256": "b3b84875f906ed8ac6c57e11512f3e6368ecdfd35fa3808915545d5b2315f0ce",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_ewc_s0.pico",
+   "model_bytes": 4888,
+   "sha256": "71f7148a7e43d5482a566952f0e1e7e2e5e1d470657cfdc6a40d723a34542340",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_replay_s0.pico",
+   "model_bytes": 4888,
+   "sha256": "104c82bb991b784b479bbf213bcc291f4a93dd56e700488e0a8632f26c55f1ba",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_naive_s1.pico",
+   "model_bytes": 4888,
+   "sha256": "d58416f55cc9667ab9d974a181cc7ee8ebe16a51352d83ae97cd0a533966b78d",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_ewc_s1.pico",
+   "model_bytes": 4888,
+   "sha256": "f4ff73b14cab502552112e2f2f67cea780aebee045d81a5b214337e5881de8d7",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_replay_s1.pico",
+   "model_bytes": 4888,
+   "sha256": "ba935ff89e24f8713dbf500f36814d027d12e60a9aea4dbc55636e03e62ac5b6",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_naive_s2.pico",
+   "model_bytes": 4888,
+   "sha256": "08095bd2e7a5a18f21488b6bbdc0dfe7d55fa1137e891cf155ec9c299f8f66a7",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_ewc_s2.pico",
+   "model_bytes": 4888,
+   "sha256": "44f7a4836f6a7b8d2e2abc018b4a728f2a1f437a92452ab9a5cfbc385e71e4c2",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/students/cl_dense_replay_s2.pico",
+   "model_bytes": 4888,
+   "sha256": "3eefb2e97179907c74a5958a40a44a44ca1492f3f3738c4b9e1ce446b856557c",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  }
+ ],
+ "summary": [
+  {
+   "agent": "models/finalists/ascent_core28_5k.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1414,
+   "n": 2048,
+   "success": 0.6904296875,
+   "ci95": [
+    0.6700660466061625,
+    0.7100802832302915
+   ],
+   "collected_frac": 0.8948242187500001,
+   "gate_rate": null
+  },
+  {
+   "agent": "models/students/cl_dense_naive_s0.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1458,
+   "n": 2048,
+   "success": 0.7119140625,
+   "ci95": [
+    0.6919180417459927,
+    0.7311165919694458
+   ],
+   "collected_frac": 0.91455078125,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 289,
+   "losses": 245,
+   "mcnemar_p": 0.06267244396846575,
+   "diff": 0.021484375,
+   "diff_ci95": [
+    0.0,
+    0.04345703125
+   ],
+   "mcnemar_p_holm": 0.43870710777926025
+  },
+  {
+   "agent": "models/students/cl_dense_ewc_s0.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1391,
+   "n": 2048,
+   "success": 0.67919921875,
+   "ci95": [
+    0.6586636739374815,
+    0.6990637697804124
+   ],
+   "collected_frac": 0.89462890625,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 141,
+   "losses": 164,
+   "mcnemar_p": 0.2076991901139686,
+   "diff": -0.01123046875,
+   "diff_ci95": [
+    -0.0283203125,
+    0.005859375
+   ],
+   "mcnemar_p_holm": 1.0
+  },
+  {
+   "agent": "models/students/cl_dense_replay_s0.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1475,
+   "n": 2048,
+   "success": 0.72021484375,
+   "ci95": [
+    0.7003750366915648,
+    0.7392300780680269
+   ],
+   "collected_frac": 0.9133789062500001,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 294,
+   "losses": 233,
+   "mcnemar_p": 0.008895045622612728,
+   "diff": 0.02978515625,
+   "diff_ci95": [
+    0.0078125,
+    0.05126953125
+   ],
+   "mcnemar_p_holm": 0.08005541060351455
+  },
+  {
+   "agent": "models/students/cl_dense_naive_s1.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1418,
+   "n": 2048,
+   "success": 0.6923828125,
+   "ci95": [
+    0.6720504627468213,
+    0.7119948038059039
+   ],
+   "collected_frac": 0.9039062500000001,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 260,
+   "losses": 256,
+   "mcnemar_p": 0.8949474169842768,
+   "diff": 0.001953125,
+   "diff_ci95": [
+    -0.01953125,
+    0.0244140625
+   ],
+   "mcnemar_p_holm": 1.0
+  },
+  {
+   "agent": "models/students/cl_dense_ewc_s1.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1421,
+   "n": 2048,
+   "success": 0.69384765625,
+   "ci95": [
+    0.6735390495761312,
+    0.7134304195137976
+   ],
+   "collected_frac": 0.8997070312500001,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 150,
+   "losses": 143,
+   "mcnemar_p": 0.7260116588465065,
+   "diff": 0.00341796875,
+   "diff_ci95": [
+    -0.01220703125,
+    0.02001953125
+   ],
+   "mcnemar_p_holm": 1.0
+  },
+  {
+   "agent": "models/students/cl_dense_replay_s1.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1437,
+   "n": 2048,
+   "success": 0.70166015625,
+   "ci95": [
+    0.6814821974335165,
+    0.7210830185214975
+   ],
+   "collected_frac": 0.90283203125,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 207,
+   "losses": 184,
+   "mcnemar_p": 0.26586156384353443,
+   "diff": 0.01123046875,
+   "diff_ci95": [
+    -0.00732421875,
+    0.0302734375
+   ],
+   "mcnemar_p_holm": 1.0
+  },
+  {
+   "agent": "models/students/cl_dense_naive_s2.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1467,
+   "n": 2048,
+   "success": 0.71630859375,
+   "ci95": [
+    0.6963942638572631,
+    0.7354129774697857
+   ],
+   "collected_frac": 0.9139648437500001,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 268,
+   "losses": 215,
+   "mcnemar_p": 0.017886164356808457,
+   "diff": 0.02587890625,
+   "diff_ci95": [
+    0.00537109375,
+    0.046875
+   ],
+   "mcnemar_p_holm": 0.14308931485446766
+  },
+  {
+   "agent": "models/students/cl_dense_ewc_s2.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1427,
+   "n": 2048,
+   "success": 0.69677734375,
+   "ci95": [
+    0.6765169337493593,
+    0.7163009404149765
+   ],
+   "collected_frac": 0.8997070312500001,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 169,
+   "losses": 156,
+   "mcnemar_p": 0.5057023448466114,
+   "diff": 0.00634765625,
+   "diff_ci95": [
+    -0.01123046875,
+    0.0234375
+   ],
+   "mcnemar_p_holm": 1.0
+  },
+  {
+   "agent": "models/students/cl_dense_replay_s2.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "default",
+   "wins": 1422,
+   "n": 2048,
+   "success": 0.6943359375,
+   "ci95": [
+    0.6740352976992134,
+    0.7139089055697831
+   ],
+   "collected_frac": 0.8998046875000001,
+   "gate_rate": null,
+   "vs_ref": "models/finalists/ascent_core28_5k.pico",
+   "gains": 223,
+   "losses": 215,
+   "mcnemar_p": 0.7380655086333225,
+   "diff": 0.00390625,
+   "diff_ci95": [
+    -0.01611328125,
+    0.02392578125
+   ],
+   "mcnemar_p_holm": 1.0
+  }
+ ]
+}

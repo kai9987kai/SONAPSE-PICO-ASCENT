@@ -1,0 +1,350 @@
+{
+ "suite": "ood",
+ "split_version": "ascent-splits-v1",
+ "seeds": [
+  2700000,
+  2700511
+ ],
+ "agents": [
+  {
+   "spec": "teacher",
+   "model_bytes": 129896,
+   "sha256": "96d2bff1aaeb945320215af62a3177dcd7e0a8044672be3bb8895ea24dfc12a5",
+   "params": 241412,
+   "hidden": 256,
+   "format": "pico v1"
+  },
+  {
+   "spec": "student",
+   "model_bytes": 4572,
+   "sha256": "823a94f96a8aa6f26f81dfc2895039419e1b7441d2fbb10fb0c413d3fe48399d",
+   "params": 5932,
+   "hidden": 24,
+   "format": "pico v1"
+  },
+  {
+   "spec": "expert"
+  },
+  {
+   "spec": "heuristic"
+  },
+  {
+   "spec": "random"
+  },
+  {
+   "spec": "models/finalists/ascent_plus52_10k.pico",
+   "model_bytes": 9774,
+   "sha256": "a55a4b2df591f9af3b1aa8ad8f11d8f2422aa3ba0141db29ec0d6f036d2ddce7",
+   "params": 17216,
+   "hidden": 52,
+   "format": "pico v2"
+  },
+  {
+   "spec": "models/finalists/ascent_core28_5k.pico",
+   "model_bytes": 4888,
+   "sha256": "89bffac63bdcbe52fb4a35d40748ed0b3c07f5fd7c75293870d43aceb2f84453",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/finalists/ascent_core28n_5k.pico",
+   "model_bytes": 4888,
+   "sha256": "0d1fadc130a7ec8e43e65e1995aab751cfe2a7c89b9f00a1cbbd3cee2b69849c",
+   "params": 7256,
+   "hidden": 28,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/finalists/ascent_micro14_2k5.pico",
+   "model_bytes": 2480,
+   "sha256": "e79dbd86343cc5e2efac73a8bb7e086b62434f2cc26d453daaab3827cdcac01e",
+   "params": 3042,
+   "hidden": 14,
+   "format": "pico v1"
+  },
+  {
+   "spec": "models/finalists/ascent_nano9_1k.pico",
+   "model_bytes": 955,
+   "sha256": "4f469d2ed035bb5801cf5bdd4844d0da3b5844a121eac5ceb8cded689ab160de",
+   "params": 1822,
+   "hidden": 9,
+   "format": "pico v2"
+  },
+  {
+   "spec": "models/finalists/ascent_pico4_512.pico",
+   "model_bytes": 444,
+   "sha256": "affa9c2ebee7c0cf04c53651c7f1b4a383224f7943bec69f1ccd6a966a9bd58b",
+   "params": 752,
+   "hidden": 4,
+   "format": "pico v2"
+  }
+ ],
+ "summary": [
+  {
+   "agent": "teacher",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 376,
+   "n": 512,
+   "success": 0.734375,
+   "ci95": [
+    0.6944757721383602,
+    0.7707834579368792
+   ],
+   "collected_frac": 0.9078125000000001,
+   "gate_rate": null
+  },
+  {
+   "agent": "student",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 239,
+   "n": 512,
+   "success": 0.466796875,
+   "ci95": [
+    0.42399073848205476,
+    0.5100975372572862
+   ],
+   "collected_frac": 0.8046875,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 45,
+   "losses": 182,
+   "mcnemar_p": 1.0007080473133437e-20,
+   "diff": -0.267578125,
+   "diff_ci95": [
+    -0.322265625,
+    -0.216796875
+   ],
+   "mcnemar_p_holm": 5.0035402365667186e-20
+  },
+  {
+   "agent": "expert",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 420,
+   "n": 512,
+   "success": 0.8203125,
+   "ci95": [
+    0.784710074889378,
+    0.8511442062134489
+   ],
+   "collected_frac": 0.938671875,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 89,
+   "losses": 45,
+   "mcnemar_p": 0.00018013760354172753,
+   "diff": 0.0859375,
+   "diff_ci95": [
+    0.04296875,
+    0.12890625
+   ],
+   "mcnemar_p_holm": 0.00036027520708345505
+  },
+  {
+   "agent": "heuristic",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 87,
+   "n": 512,
+   "success": 0.169921875,
+   "ci95": [
+    0.13987724452177053,
+    0.20488267312226743
+   ],
+   "collected_frac": 0.6062500000000001,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 8,
+   "losses": 297,
+   "mcnemar_p": 5.33746807669673e-77,
+   "diff": -0.564453125,
+   "diff_ci95": [
+    -0.609375,
+    -0.51953125
+   ],
+   "mcnemar_p_holm": 4.803721269027057e-76
+  },
+  {
+   "agent": "random",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 0,
+   "n": 512,
+   "success": 0.0,
+   "ci95": [
+    0.0,
+    0.007446975839489446
+   ],
+   "collected_frac": 0.14804687500000002,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 0,
+   "losses": 376,
+   "mcnemar_p": 1.2994262207056124e-113,
+   "diff": -0.734375,
+   "diff_ci95": [
+    -0.7734375,
+    -0.697265625
+   ],
+   "mcnemar_p_holm": 1.2994262207056124e-112
+  },
+  {
+   "agent": "models/finalists/ascent_plus52_10k.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 337,
+   "n": 512,
+   "success": 0.658203125,
+   "ci95": [
+    0.6160768846176946,
+    0.697973095683092
+   ],
+   "collected_frac": 0.8886718750000001,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 56,
+   "losses": 95,
+   "mcnemar_p": 0.0018877311602805884,
+   "diff": -0.076171875,
+   "diff_ci95": [
+    -0.123046875,
+    -0.029296875
+   ],
+   "mcnemar_p_holm": 0.0018877311602805884
+  },
+  {
+   "agent": "models/finalists/ascent_core28_5k.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 315,
+   "n": 512,
+   "success": 0.615234375,
+   "ci95": [
+    0.5723810815538434,
+    0.6563713732331492
+   ],
+   "collected_frac": 0.864453125,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 45,
+   "losses": 106,
+   "mcnemar_p": 7.494000144757461e-07,
+   "diff": -0.119140625,
+   "diff_ci95": [
+    -0.166015625,
+    -0.076171875
+   ],
+   "mcnemar_p_holm": 2.2482000434272385e-06
+  },
+  {
+   "agent": "models/finalists/ascent_core28n_5k.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 194,
+   "n": 512,
+   "success": 0.37890625,
+   "ci95": [
+    0.33793492655303475,
+    0.42168113790809153
+   ],
+   "collected_frac": 0.795703125,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 34,
+   "losses": 216,
+   "mcnemar_p": 1.4307896501465115e-33,
+   "diff": -0.35546875,
+   "diff_ci95": [
+    -0.40625,
+    -0.302734375
+   ],
+   "mcnemar_p_holm": 8.584737900879069e-33
+  },
+  {
+   "agent": "models/finalists/ascent_micro14_2k5.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 291,
+   "n": 512,
+   "success": 0.568359375,
+   "ci95": [
+    0.5251045050162492,
+    0.6105961037556956
+   ],
+   "collected_frac": 0.84296875,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 50,
+   "losses": 135,
+   "mcnemar_p": 3.2212119772068665e-10,
+   "diff": -0.166015625,
+   "diff_ci95": [
+    -0.216796875,
+    -0.115234375
+   ],
+   "mcnemar_p_holm": 1.2884847908827466e-09
+  },
+  {
+   "agent": "models/finalists/ascent_nano9_1k.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 157,
+   "n": 512,
+   "success": 0.306640625,
+   "ci95": [
+    0.26826359891801405,
+    0.34789753626991343
+   ],
+   "collected_frac": 0.697265625,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 24,
+   "losses": 243,
+   "mcnemar_p": 8.945481167252876e-47,
+   "diff": -0.427734375,
+   "diff_ci95": [
+    -0.478515625,
+    -0.376953125
+   ],
+   "mcnemar_p_holm": 6.261836817077013e-46
+  },
+  {
+   "agent": "models/finalists/ascent_pico4_512.pico",
+   "corruption": "noise",
+   "level": 0.0,
+   "variant": "continuous",
+   "wins": 113,
+   "n": 512,
+   "success": 0.220703125,
+   "ci95": [
+    0.18693397411205998,
+    0.2586321100482798
+   ],
+   "collected_frac": 0.6273437500000001,
+   "gate_rate": null,
+   "vs_ref": "teacher",
+   "gains": 19,
+   "losses": 282,
+   "mcnemar_p": 2.997688507079273e-61,
+   "diff": -0.513671875,
+   "diff_ci95": [
+    -0.564453125,
+    -0.46484375
+   ],
+   "mcnemar_p_holm": 2.3981508056634185e-60
+  }
+ ]
+}

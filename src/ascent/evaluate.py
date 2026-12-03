@@ -42,7 +42,8 @@ def evaluate(specs, suite, n=None, noises=(0.0,), variant="default", corr=None, 
                              "seed": int(r["seed"][i]), "fingerprint": r["fingerprint"][i],
                              "success": bool(r["success"][i]), "collected": int(r["collected"][i]),
                              "n_res": int(r["n_res"][i]), "steps": int(r["steps"][i]),
-                             "gate": bool(r["gate"][i]) if "gate" in r else None})
+                             "gate": bool(r["gate"][i]) if "gate" in r else None,
+                             "coverage": float(r["coverage"][i]), "died": bool(r["died"][i])})
             if verbose:
                 print(f"  {spec:55s} {kind}:{p:<5} {stats.fmt_rate(int(r['success'].sum()), len(seeds))}  "
                       f"({time.time() - t0:.1f}s)", flush=True)

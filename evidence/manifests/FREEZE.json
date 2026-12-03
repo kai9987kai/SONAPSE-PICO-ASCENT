@@ -40,6 +40,92 @@
    "sha256": "affa9c2ebee7c0cf04c53651c7f1b4a383224f7943bec69f1ccd6a966a9bd58b",
    "bytes": 444,
    "budget_bytes": 512
+  },
+  "ascent_plus52_10k__seed1": {
+   "source": "models/students/plus52_v2i4_s1.pico",
+   "sha256": "767373dd36d537800b5f20c3a01c9e91f0c7545d6e749a6fb5728846e6308327",
+   "bytes": 9774,
+   "replicate_of": "ascent_plus52_10k",
+   "train_seed": 1
+  },
+  "ascent_plus52_10k__seed2": {
+   "source": "models/students/plus52_v2i4_s2.pico",
+   "sha256": "d4aaa026a2f149e0667f7ab6d8b685e02ae029fdcdef921f2cbdd631e4541e41",
+   "bytes": 9774,
+   "replicate_of": "ascent_plus52_10k",
+   "train_seed": 2
+  },
+  "ascent_core28_5k__seed1": {
+   "source": "models/students/core28_v1_s1.pico",
+   "sha256": "bda90c66f5420f72a3de21ef00e4252c3a5b80b705f9f82903838feae8669239",
+   "bytes": 4888,
+   "replicate_of": "ascent_core28_5k",
+   "train_seed": 1
+  },
+  "ascent_core28_5k__seed2": {
+   "source": "models/students/core28_v1_s2.pico",
+   "sha256": "001a1c0b319f7fb53a464c3a7d5ee6c878e98d1d6c566ec3b01cb142e8d442b3",
+   "bytes": 4888,
+   "replicate_of": "ascent_core28_5k",
+   "train_seed": 2
+  },
+  "ascent_core28n_5k__seed1": {
+   "source": "models/students/core28_v1_noise_s1.pico",
+   "sha256": "bc447f3ac5b0b27f86ae5bb112d1460215c8c07b73cca714095adeec61524d13",
+   "bytes": 4888,
+   "replicate_of": "ascent_core28n_5k",
+   "train_seed": 1
+  },
+  "ascent_core28n_5k__seed2": {
+   "source": "models/students/core28_v1_noise_s2.pico",
+   "sha256": "c58c77d39286ce70ecf3e29f9b18a124fdfe93d2c2c967a5132fcbf2cb519ebe",
+   "bytes": 4888,
+   "replicate_of": "ascent_core28n_5k",
+   "train_seed": 2
+  },
+  "ascent_micro14_2k5__seed1": {
+   "source": "models/students/micro14_v1_s1.pico",
+   "sha256": "07531823b14f29fd53aa99e029e8fd41908cad797873396d98a884c0a48b284c",
+   "bytes": 2480,
+   "replicate_of": "ascent_micro14_2k5",
+   "train_seed": 1
+  },
+  "ascent_micro14_2k5__seed2": {
+   "source": "models/students/micro14_v1_s2.pico",
+   "sha256": "7439073894b6cdf10d31e7e5ca68f836619f30cb72e82ccc13c4d91851d74a89",
+   "bytes": 2480,
+   "replicate_of": "ascent_micro14_2k5",
+   "train_seed": 2
+  },
+  "ascent_nano9_1k__seed1": {
+   "source": "models/students/nano9_v2i3_s1.pico",
+   "sha256": "189010bfd53c30bd611c25319ced26d99bc38d50af444759814ab7cb70eaf626",
+   "bytes": 955,
+   "replicate_of": "ascent_nano9_1k",
+   "train_seed": 1
+  },
+  "ascent_nano9_1k__seed2": {
+   "source": "models/students/nano9_v2i3_s2.pico",
+   "sha256": "6e2cfc0266ba8185b9df8f1fdb1a1eb18a205899ddbf5f8cd2dea97b6cd9f53c",
+   "bytes": 955,
+   "replicate_of": "ascent_nano9_1k",
+   "train_seed": 2
+  },
+  "ascent_pico4_512__seed1": {
+   "source": "models/students/pico4_v2i3_s1.pico",
+   "sha256": "6a5d6533f9c625d97e6034140376fa48b64827d7ff730b5bcd158a4dee72588a",
+   "bytes": 444,
+   "replicate_of": "ascent_pico4_512",
+   "train_seed": 1
+  },
+  "ascent_pico4_512__seed2": {
+   "source": "models/students/pico4_v2i3_s2.pico",
+   "sha256": "63c57556f5dff34a7ca9b2c06fa98d31936d252732b336a124b9d650127f8cfb",
+   "bytes": 444,
+   "replicate_of": "ascent_pico4_512",
+   "train_seed": 2
   }
- }
+ },
+ "replicates_frozen_at": "2026-12-03T08:30:28+00:00",
+ "replicates_note": "Training-seed replicates (seeds 1, 2) of every finalist recipe. All are reported; none was selected. Frozen by SHA-256 before any public_test or locked_final evaluation."
 }

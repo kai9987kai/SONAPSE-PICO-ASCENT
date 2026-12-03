@@ -27,6 +27,36 @@
 | models/students/core_s0.pico | noise 5% | 58/512 | 11.3% [8.9%, 14.4%] | +39/−38 vs models/students/abl_init_random.pico | 1 (1) |
 | models/students/core_teacherlabel_s0.pico | noise 5% | 72/512 | 14.1% [11.3%, 17.3%] | +45/−30 vs models/students/abl_init_random.pico | 0.11 (1) |
 
+### eval_continual_public_test_default (split public_test, seeds 2600000..2602047)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| models/finalists/ascent_core28_5k.pico | clean | 1414/2048 | 69.0% [67.0%, 71.0%] | reference |  |
+| models/students/cl_dense_naive_s0.pico | clean | 1458/2048 | 71.2% [69.2%, 73.1%] | +289/−245 vs models/finalists/ascent_core28_5k.pico | 0.063 (0.44) |
+| models/students/cl_dense_ewc_s0.pico | clean | 1391/2048 | 67.9% [65.9%, 69.9%] | +141/−164 vs models/finalists/ascent_core28_5k.pico | 0.21 (1) |
+| models/students/cl_dense_replay_s0.pico | clean | 1475/2048 | 72.0% [70.0%, 73.9%] | +294/−233 vs models/finalists/ascent_core28_5k.pico | 0.0089 (0.08) |
+| models/students/cl_dense_naive_s1.pico | clean | 1418/2048 | 69.2% [67.2%, 71.2%] | +260/−256 vs models/finalists/ascent_core28_5k.pico | 0.89 (1) |
+| models/students/cl_dense_ewc_s1.pico | clean | 1421/2048 | 69.4% [67.4%, 71.3%] | +150/−143 vs models/finalists/ascent_core28_5k.pico | 0.73 (1) |
+| models/students/cl_dense_replay_s1.pico | clean | 1437/2048 | 70.2% [68.1%, 72.1%] | +207/−184 vs models/finalists/ascent_core28_5k.pico | 0.27 (1) |
+| models/students/cl_dense_naive_s2.pico | clean | 1467/2048 | 71.6% [69.6%, 73.5%] | +268/−215 vs models/finalists/ascent_core28_5k.pico | 0.018 (0.14) |
+| models/students/cl_dense_ewc_s2.pico | clean | 1427/2048 | 69.7% [67.7%, 71.6%] | +169/−156 vs models/finalists/ascent_core28_5k.pico | 0.51 (1) |
+| models/students/cl_dense_replay_s2.pico | clean | 1422/2048 | 69.4% [67.4%, 71.4%] | +223/−215 vs models/finalists/ascent_core28_5k.pico | 0.74 (1) |
+
+### eval_continual_public_test_dense (split public_test, seeds 2600000..2602047)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| models/finalists/ascent_core28_5k.pico | clean | 1004/2048 | 49.0% [46.9%, 51.2%] | reference |  |
+| models/students/cl_dense_naive_s0.pico | clean | 1054/2048 | 51.5% [49.3%, 53.6%] | +306/−256 vs models/finalists/ascent_core28_5k.pico | 0.039 (0.19) |
+| models/students/cl_dense_ewc_s0.pico | clean | 1013/2048 | 49.5% [47.3%, 51.6%] | +156/−147 vs models/finalists/ascent_core28_5k.pico | 0.65 (1) |
+| models/students/cl_dense_replay_s0.pico | clean | 1066/2048 | 52.1% [49.9%, 54.2%] | +295/−233 vs models/finalists/ascent_core28_5k.pico | 0.0079 (0.055) |
+| models/students/cl_dense_naive_s1.pico | clean | 1075/2048 | 52.5% [50.3%, 54.6%] | +284/−213 vs models/finalists/ascent_core28_5k.pico | 0.0017 (0.013) |
+| models/students/cl_dense_ewc_s1.pico | clean | 1031/2048 | 50.3% [48.2%, 52.5%] | +169/−142 vs models/finalists/ascent_core28_5k.pico | 0.14 (0.56) |
+| models/students/cl_dense_replay_s1.pico | clean | 1052/2048 | 51.4% [49.2%, 53.5%] | +222/−174 vs models/finalists/ascent_core28_5k.pico | 0.018 (0.11) |
+| models/students/cl_dense_naive_s2.pico | clean | 1090/2048 | 53.2% [51.1%, 55.4%] | +297/−211 vs models/finalists/ascent_core28_5k.pico | 0.00016 (0.0014) |
+| models/students/cl_dense_ewc_s2.pico | clean | 998/2048 | 48.7% [46.6%, 50.9%] | +167/−173 vs models/finalists/ascent_core28_5k.pico | 0.79 (1) |
+| models/students/cl_dense_replay_s2.pico | clean | 1022/2048 | 49.9% [47.7%, 52.1%] | +208/−190 vs models/finalists/ascent_core28_5k.pico | 0.39 (1) |
+
 ### eval_dev_screen1 (split dev, seeds 1000000..1000255)
 
 | Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
@@ -47,6 +77,86 @@
 | teacher+asce_original | noise 5% | 170/256 | 66.4% [60.4%, 71.9%] | +145/−6 vs teacher | 1.1e-35 (1.5e-34) |
 | student+asce_original | noise 5% | 108/256 | 42.2% [36.3%, 48.3%] | +86/−9 vs teacher | 6.6e-17 (6.6e-16) |
 | models/students/core_s0.pico+asce_c548 | noise 5% | 141/256 | 55.1% [49.0%, 61.1%] | +114/−4 vs teacher | 4.8e-29 (6.2e-28) |
+
+### eval_family_continuous (split ood, seeds 2700000..2700511)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| teacher | clean | 376/512 | 73.4% [69.4%, 77.1%] | reference |  |
+| student | clean | 239/512 | 46.7% [42.4%, 51.0%] | +45/−182 vs teacher | 1e-20 (5e-20) |
+| expert | clean | 420/512 | 82.0% [78.5%, 85.1%] | +89/−45 vs teacher | 0.00018 (0.00036) |
+| heuristic | clean | 87/512 | 17.0% [14.0%, 20.5%] | +8/−297 vs teacher | 5.3e-77 (4.8e-76) |
+| random | clean | 0/512 | 0.0% [0.0%, 0.7%] | +0/−376 vs teacher | 1.3e-113 (1.3e-112) |
+| models/finalists/ascent_plus52_10k.pico | clean | 337/512 | 65.8% [61.6%, 69.8%] | +56/−95 vs teacher | 0.0019 (0.0019) |
+| models/finalists/ascent_core28_5k.pico | clean | 315/512 | 61.5% [57.2%, 65.6%] | +45/−106 vs teacher | 7.5e-07 (2.2e-06) |
+| models/finalists/ascent_core28n_5k.pico | clean | 194/512 | 37.9% [33.8%, 42.2%] | +34/−216 vs teacher | 1.4e-33 (8.6e-33) |
+| models/finalists/ascent_micro14_2k5.pico | clean | 291/512 | 56.8% [52.5%, 61.1%] | +50/−135 vs teacher | 3.2e-10 (1.3e-09) |
+| models/finalists/ascent_nano9_1k.pico | clean | 157/512 | 30.7% [26.8%, 34.8%] | +24/−243 vs teacher | 8.9e-47 (6.3e-46) |
+| models/finalists/ascent_pico4_512.pico | clean | 113/512 | 22.1% [18.7%, 25.9%] | +19/−282 vs teacher | 3e-61 (2.4e-60) |
+
+### eval_family_explore (split ood, seeds 2700000..2700511)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| teacher | clean | 486/512 | 94.9% [92.7%, 96.5%] | reference |  |
+| student | clean | 376/512 | 73.4% [69.4%, 77.1%] | +11/−121 vs teacher | 1.4e-24 (8.4e-24) |
+| expert | clean | 512/512 | 100.0% [99.3%, 100.0%] | +26/−0 vs teacher | 3e-08 (9.2e-08) |
+| heuristic | clean | 252/512 | 49.2% [44.9%, 53.5%] | +6/−240 vs teacher | 5.2e-63 (4.2e-62) |
+| random | clean | 40/512 | 7.8% [5.8%, 10.5%] | +1/−447 vs teacher | 1.2e-132 (1.2e-131) |
+| models/finalists/ascent_plus52_10k.pico | clean | 469/512 | 91.6% [88.9%, 93.7%] | +14/−31 vs teacher | 0.016 (0.016) |
+| models/finalists/ascent_core28_5k.pico | clean | 439/512 | 85.7% [82.4%, 88.5%] | +11/−58 vs teacher | 7.6e-09 (3.8e-08) |
+| models/finalists/ascent_core28n_5k.pico | clean | 456/512 | 89.1% [86.1%, 91.5%] | +12/−42 vs teacher | 5.2e-05 (0.0001) |
+| models/finalists/ascent_micro14_2k5.pico | clean | 437/512 | 85.4% [82.0%, 88.2%] | +15/−64 vs teacher | 2.3e-08 (9.2e-08) |
+| models/finalists/ascent_nano9_1k.pico | clean | 291/512 | 56.8% [52.5%, 61.1%] | +2/−197 vs teacher | 5e-56 (3.5e-55) |
+| models/finalists/ascent_pico4_512.pico | clean | 171/512 | 33.4% [29.5%, 37.6%] | +2/−317 vs teacher | 9.6e-92 (8.6e-91) |
+
+### eval_family_keydoor (split ood, seeds 2700000..2700511)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| teacher | clean | 295/512 | 57.6% [53.3%, 61.8%] | reference |  |
+| student | clean | 201/512 | 39.3% [35.1%, 43.6%] | +54/−148 vs teacher | 2.6e-11 (1.6e-10) |
+| expert | clean | 298/512 | 58.2% [53.9%, 62.4%] | +94/−91 vs teacher | 0.88 (0.88) |
+| heuristic | clean | 42/512 | 8.2% [6.1%, 10.9%] | +12/−265 vs teacher | 2.9e-63 (2.6e-62) |
+| random | clean | 0/512 | 0.0% [0.0%, 0.7%] | +0/−295 vs teacher | 3.1e-89 (3.1e-88) |
+| models/finalists/ascent_plus52_10k.pico | clean | 252/512 | 49.2% [44.9%, 53.5%] | +62/−105 vs teacher | 0.0011 (0.0022) |
+| models/finalists/ascent_core28_5k.pico | clean | 243/512 | 47.5% [43.2%, 51.8%] | +62/−114 vs teacher | 0.00011 (0.00033) |
+| models/finalists/ascent_core28n_5k.pico | clean | 237/512 | 46.3% [42.0%, 50.6%] | +68/−126 vs teacher | 3.8e-05 (0.00015) |
+| models/finalists/ascent_micro14_2k5.pico | clean | 207/512 | 40.4% [36.3%, 44.7%] | +54/−142 vs teacher | 2.6e-10 (1.3e-09) |
+| models/finalists/ascent_nano9_1k.pico | clean | 106/512 | 20.7% [17.4%, 24.4%] | +32/−221 vs teacher | 6.3e-36 (4.4e-35) |
+| models/finalists/ascent_pico4_512.pico | clean | 72/512 | 14.1% [11.3%, 17.3%] | +15/−238 vs teacher | 8.2e-53 (6.6e-52) |
+
+### eval_family_narrow (split ood, seeds 2700000..2700511)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| teacher | clean | 17/512 | 3.3% [2.1%, 5.3%] | reference |  |
+| student | clean | 21/512 | 4.1% [2.7%, 6.2%] | +19/−15 vs teacher | 0.61 (0.61) |
+| expert | clean | 58/512 | 11.3% [8.9%, 14.4%] | +51/−10 vs teacher | 9.6e-08 (7.7e-07) |
+| heuristic | clean | 38/512 | 7.4% [5.5%, 10.0%] | +34/−13 vs teacher | 0.0031 (0.0062) |
+| random | clean | 1/512 | 0.2% [0.0%, 1.1%] | +1/−17 vs teacher | 0.00014 (0.00058) |
+| models/finalists/ascent_plus52_10k.pico | clean | 46/512 | 9.0% [6.8%, 11.8%] | +37/−8 vs teacher | 1.5e-05 (9.2e-05) |
+| models/finalists/ascent_core28_5k.pico | clean | 40/512 | 7.8% [5.8%, 10.5%] | +32/−9 vs teacher | 0.00043 (0.0013) |
+| models/finalists/ascent_core28n_5k.pico | clean | 72/512 | 14.1% [11.3%, 17.3%] | +66/−11 vs teacher | 1.1e-10 (9.5e-10) |
+| models/finalists/ascent_micro14_2k5.pico | clean | 75/512 | 14.6% [11.8%, 18.0%] | +66/−8 vs teacher | 1.8e-12 (1.8e-11) |
+| models/finalists/ascent_nano9_1k.pico | clean | 53/512 | 10.4% [8.0%, 13.3%] | +48/−12 vs teacher | 3.2e-06 (2.2e-05) |
+| models/finalists/ascent_pico4_512.pico | clean | 50/512 | 9.8% [7.5%, 12.6%] | +46/−13 vs teacher | 1.9e-05 (9.6e-05) |
+
+### eval_family_survival (split ood, seeds 2700000..2700511)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| teacher | clean | 325/512 | 63.5% [59.2%, 67.5%] | reference |  |
+| student | clean | 193/512 | 37.7% [33.6%, 42.0%] | +37/−169 vs teacher | 2.4e-21 (1.2e-20) |
+| expert | clean | 450/512 | 87.9% [84.8%, 90.4%] | +137/−12 vs teacher | 4.9e-28 (2.9e-27) |
+| heuristic | clean | 43/512 | 8.4% [6.3%, 11.1%] | +5/−287 vs teacher | 4.4e-78 (3.9e-77) |
+| random | clean | 0/512 | 0.0% [0.0%, 0.7%] | +0/−325 vs teacher | 2.9e-98 (2.9e-97) |
+| models/finalists/ascent_plus52_10k.pico | clean | 290/512 | 56.6% [52.3%, 60.9%] | +56/−91 vs teacher | 0.0049 (0.0049) |
+| models/finalists/ascent_core28_5k.pico | clean | 270/512 | 52.7% [48.4%, 57.0%] | +50/−105 vs teacher | 1.2e-05 (2.4e-05) |
+| models/finalists/ascent_core28n_5k.pico | clean | 261/512 | 51.0% [46.7%, 55.3%] | +57/−121 vs teacher | 1.8e-06 (5.5e-06) |
+| models/finalists/ascent_micro14_2k5.pico | clean | 237/512 | 46.3% [42.0%, 50.6%] | +52/−140 vs teacher | 1.6e-10 (6.5e-10) |
+| models/finalists/ascent_nano9_1k.pico | clean | 103/512 | 20.1% [16.9%, 23.8%] | +15/−237 vs teacher | 1.5e-52 (1.1e-51) |
+| models/finalists/ascent_pico4_512.pico | clean | 71/512 | 13.9% [11.1%, 17.1%] | +12/−266 vs teacher | 1.5e-63 (1.2e-62) |
 
 ### eval_locked_final (split locked_final, seeds 3200000..3204095)
 
@@ -84,6 +194,130 @@
 | models/finalists/ascent_nano9_1k.pico+asce_c548 | noise 5% | 1132/4096 | 27.6% [26.3%, 29.0%] | +925/−171 vs teacher | 1.2e-125 (2.1e-124) |
 | models/finalists/ascent_pico4_512.pico | noise 5% | 366/4096 | 8.9% [8.1%, 9.8%] | +241/−253 vs teacher | 0.62 (1) |
 | models/finalists/ascent_pico4_512.pico+asce_c548 | noise 5% | 901/4096 | 22.0% [20.8%, 23.3%] | +715/−192 vs teacher | 1.7e-71 (2.1e-70) |
+
+### eval_mpmc_dev_conf (split dev, seeds 1000000..1000255)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| models/students/mpmc28_s0.pico | noise 5% | 27/256 | 10.5% [7.4%, 14.9%] | reference |  |
+| models/students/mpmc28_s0.pico+asce_c548 | noise 5% | 129/256 | 50.4% [44.3%, 56.5%] | +108/−6 vs models/students/mpmc28_s0.pico | 2.7e-25 (1.6e-23) |
+| models/students/mpmc28_s0.pico+mpmc70 | noise 5% | 1/256 | 0.4% [0.1%, 2.2%] | +1/−27 vs models/students/mpmc28_s0.pico | 2.2e-07 (9.7e-06) |
+| models/students/mpmc28_s0.pico+mpmc80 | noise 5% | 1/256 | 0.4% [0.1%, 2.2%] | +0/−26 vs models/students/mpmc28_s0.pico | 3e-08 (1.4e-06) |
+| models/students/mpmc28_s0.pico+mpmc90 | noise 5% | 4/256 | 1.6% [0.6%, 3.9%] | +4/−27 vs models/students/mpmc28_s0.pico | 3.4e-05 (0.0012) |
+| models/students/mpmc28_s0.pico+mpmc95 | noise 5% | 7/256 | 2.7% [1.3%, 5.5%] | +3/−23 vs models/students/mpmc28_s0.pico | 8.8e-05 (0.0029) |
+| models/students/mpmc28_s0.pico+mpmc99 | noise 5% | 81/256 | 31.6% [26.3%, 37.6%] | +67/−13 vs models/students/mpmc28_s0.pico | 6.4e-10 (3.4e-08) |
+| models/students/mpmc28_s0.pico+mpmcw70 | noise 5% | 19/256 | 7.4% [4.8%, 11.3%] | +11/−19 vs models/students/mpmc28_s0.pico | 0.2 (1) |
+| models/students/mpmc28_s0.pico+mpmcw80 | noise 5% | 28/256 | 10.9% [7.7%, 15.4%] | +15/−14 vs models/students/mpmc28_s0.pico | 1 (1) |
+| models/students/mpmc28_s0.pico+mpmcw90 | noise 5% | 33/256 | 12.9% [9.3%, 17.6%] | +16/−10 vs models/students/mpmc28_s0.pico | 0.33 (1) |
+| models/students/mpmc28_s0.pico+mpmcw95 | noise 5% | 32/256 | 12.5% [9.0%, 17.1%] | +13/−8 vs models/students/mpmc28_s0.pico | 0.38 (1) |
+| models/students/mpmc28_s0.pico+mpmcw99 | noise 5% | 32/256 | 12.5% [9.0%, 17.1%] | +10/−5 vs models/students/mpmc28_s0.pico | 0.3 (1) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc70 | noise 5% | 1/256 | 0.4% [0.1%, 2.2%] | +1/−27 vs models/students/mpmc28_s0.pico | 2.2e-07 (9.7e-06) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc80 | noise 5% | 3/256 | 1.2% [0.4%, 3.4%] | +3/−27 vs models/students/mpmc28_s0.pico | 8.4e-06 (0.0003) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc90 | noise 5% | 7/256 | 2.7% [1.3%, 5.5%] | +6/−26 vs models/students/mpmc28_s0.pico | 0.00054 (0.016) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc95 | noise 5% | 15/256 | 5.9% [3.6%, 9.4%] | +12/−24 vs models/students/mpmc28_s0.pico | 0.065 (1) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc99 | noise 5% | 54/256 | 21.1% [16.5%, 26.5%] | +44/−17 vs models/students/mpmc28_s0.pico | 0.00073 (0.02) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw70 | noise 5% | 30/256 | 11.7% [8.3%, 16.2%] | +25/−22 vs models/students/mpmc28_s0.pico | 0.77 (1) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw80 | noise 5% | 55/256 | 21.5% [16.9%, 26.9%] | +43/−15 vs models/students/mpmc28_s0.pico | 0.00031 (0.0095) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw90 | noise 5% | 89/256 | 34.8% [29.2%, 40.8%] | +78/−16 vs models/students/mpmc28_s0.pico | 5.8e-11 (3.1e-09) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw95 | noise 5% | 98/256 | 38.3% [32.5%, 44.4%] | +81/−10 vs models/students/mpmc28_s0.pico | 5.9e-15 (3.3e-13) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw99 | noise 5% | 128/256 | 50.0% [43.9%, 56.1%] | +108/−7 vs models/students/mpmc28_s0.pico | 2.3e-24 (1.3e-22) |
+| models/students/mpmc28_s1.pico | noise 5% | 39/256 | 15.2% [11.3%, 20.1%] | +24/−12 vs models/students/mpmc28_s0.pico | 0.065 (1) |
+| models/students/mpmc28_s1.pico+asce_c548 | noise 5% | 152/256 | 59.4% [53.3%, 65.2%] | +129/−4 vs models/students/mpmc28_s0.pico | 2.4e-33 (1.5e-31) |
+| models/students/mpmc28_s1.pico+mpmc70 | noise 5% | 1/256 | 0.4% [0.1%, 2.2%] | +1/−27 vs models/students/mpmc28_s0.pico | 2.2e-07 (9.7e-06) |
+| models/students/mpmc28_s1.pico+mpmc80 | noise 5% | 1/256 | 0.4% [0.1%, 2.2%] | +1/−27 vs models/students/mpmc28_s0.pico | 2.2e-07 (9.7e-06) |
+| models/students/mpmc28_s1.pico+mpmc90 | noise 5% | 11/256 | 4.3% [2.4%, 7.5%] | +8/−24 vs models/students/mpmc28_s0.pico | 0.007 (0.18) |
+| models/students/mpmc28_s1.pico+mpmc95 | noise 5% | 23/256 | 9.0% [6.1%, 13.1%] | +16/−20 vs models/students/mpmc28_s0.pico | 0.62 (1) |
+| models/students/mpmc28_s1.pico+mpmc99 | noise 5% | 83/256 | 32.4% [27.0%, 38.4%] | +71/−15 vs models/students/mpmc28_s0.pico | 7.1e-10 (3.7e-08) |
+| models/students/mpmc28_s1.pico+mpmcw70 | noise 5% | 29/256 | 11.3% [8.0%, 15.8%] | +21/−19 vs models/students/mpmc28_s0.pico | 0.87 (1) |
+| models/students/mpmc28_s1.pico+mpmcw80 | noise 5% | 31/256 | 12.1% [8.7%, 16.7%] | +18/−14 vs models/students/mpmc28_s0.pico | 0.6 (1) |
+| models/students/mpmc28_s1.pico+mpmcw90 | noise 5% | 26/256 | 10.2% [7.0%, 14.5%] | +20/−21 vs models/students/mpmc28_s0.pico | 1 (1) |
+| models/students/mpmc28_s1.pico+mpmcw95 | noise 5% | 43/256 | 16.8% [12.7%, 21.9%] | +27/−11 vs models/students/mpmc28_s0.pico | 0.014 (0.33) |
+| models/students/mpmc28_s1.pico+mpmcw99 | noise 5% | 41/256 | 16.0% [12.0%, 21.0%] | +26/−12 vs models/students/mpmc28_s0.pico | 0.034 (0.74) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc70 | noise 5% | 0/256 | 0.0% [0.0%, 1.5%] | +0/−27 vs models/students/mpmc28_s0.pico | 1.5e-08 (7.5e-07) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc80 | noise 5% | 0/256 | 0.0% [0.0%, 1.5%] | +0/−27 vs models/students/mpmc28_s0.pico | 1.5e-08 (7.5e-07) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc90 | noise 5% | 4/256 | 1.6% [0.6%, 3.9%] | +4/−27 vs models/students/mpmc28_s0.pico | 3.4e-05 (0.0012) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc95 | noise 5% | 9/256 | 3.5% [1.9%, 6.5%] | +6/−24 vs models/students/mpmc28_s0.pico | 0.0014 (0.037) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc99 | noise 5% | 72/256 | 28.1% [23.0%, 33.9%] | +61/−16 vs models/students/mpmc28_s0.pico | 2.4e-07 (9.7e-06) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw70 | noise 5% | 35/256 | 13.7% [10.0%, 18.4%] | +28/−20 vs models/students/mpmc28_s0.pico | 0.31 (1) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw80 | noise 5% | 71/256 | 27.7% [22.6%, 33.5%] | +57/−13 vs models/students/mpmc28_s0.pico | 1e-07 (4.7e-06) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw90 | noise 5% | 106/256 | 41.4% [35.5%, 47.5%] | +87/−8 vs models/students/mpmc28_s0.pico | 6.7e-18 (3.8e-16) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw95 | noise 5% | 134/256 | 52.3% [46.2%, 58.4%] | +115/−8 vs models/students/mpmc28_s0.pico | 2.1e-25 (1.3e-23) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw99 | noise 5% | 150/256 | 58.6% [52.5%, 64.5%] | +128/−5 vs models/students/mpmc28_s0.pico | 6.1e-32 (3.9e-30) |
+| models/students/mpmc28_s2.pico | noise 5% | 35/256 | 13.7% [10.0%, 18.4%] | +24/−16 vs models/students/mpmc28_s0.pico | 0.27 (1) |
+| models/students/mpmc28_s2.pico+asce_c548 | noise 5% | 136/256 | 53.1% [47.0%, 59.1%] | +114/−5 vs models/students/mpmc28_s0.pico | 5.7e-28 (3.6e-26) |
+| models/students/mpmc28_s2.pico+mpmc70 | noise 5% | 0/256 | 0.0% [0.0%, 1.5%] | +0/−27 vs models/students/mpmc28_s0.pico | 1.5e-08 (7.5e-07) |
+| models/students/mpmc28_s2.pico+mpmc80 | noise 5% | 2/256 | 0.8% [0.2%, 2.8%] | +2/−27 vs models/students/mpmc28_s0.pico | 1.6e-06 (6.3e-05) |
+| models/students/mpmc28_s2.pico+mpmc90 | noise 5% | 7/256 | 2.7% [1.3%, 5.5%] | +6/−26 vs models/students/mpmc28_s0.pico | 0.00054 (0.016) |
+| models/students/mpmc28_s2.pico+mpmc95 | noise 5% | 14/256 | 5.5% [3.3%, 9.0%] | +13/−26 vs models/students/mpmc28_s0.pico | 0.053 (1) |
+| models/students/mpmc28_s2.pico+mpmc99 | noise 5% | 74/256 | 28.9% [23.7%, 34.7%] | +58/−11 vs models/students/mpmc28_s0.pico | 7.6e-09 (3.9e-07) |
+| models/students/mpmc28_s2.pico+mpmcw70 | noise 5% | 19/256 | 7.4% [4.8%, 11.3%] | +11/−19 vs models/students/mpmc28_s0.pico | 0.2 (1) |
+| models/students/mpmc28_s2.pico+mpmcw80 | noise 5% | 16/256 | 6.2% [3.9%, 9.9%] | +11/−22 vs models/students/mpmc28_s0.pico | 0.08 (1) |
+| models/students/mpmc28_s2.pico+mpmcw90 | noise 5% | 28/256 | 10.9% [7.7%, 15.4%] | +14/−13 vs models/students/mpmc28_s0.pico | 1 (1) |
+| models/students/mpmc28_s2.pico+mpmcw95 | noise 5% | 27/256 | 10.5% [7.4%, 14.9%] | +18/−18 vs models/students/mpmc28_s0.pico | 1 (1) |
+| models/students/mpmc28_s2.pico+mpmcw99 | noise 5% | 34/256 | 13.3% [9.7%, 18.0%] | +23/−16 vs models/students/mpmc28_s0.pico | 0.34 (1) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc70 | noise 5% | 1/256 | 0.4% [0.1%, 2.2%] | +1/−27 vs models/students/mpmc28_s0.pico | 2.2e-07 (9.7e-06) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc80 | noise 5% | 2/256 | 0.8% [0.2%, 2.8%] | +2/−27 vs models/students/mpmc28_s0.pico | 1.6e-06 (6.3e-05) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc90 | noise 5% | 6/256 | 2.3% [1.1%, 5.0%] | +4/−25 vs models/students/mpmc28_s0.pico | 0.0001 (0.0033) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc95 | noise 5% | 13/256 | 5.1% [3.0%, 8.5%] | +9/−23 vs models/students/mpmc28_s0.pico | 0.02 (0.46) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc99 | noise 5% | 63/256 | 24.6% [19.7%, 30.2%] | +49/−13 vs models/students/mpmc28_s0.pico | 4.8e-06 (0.00018) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw70 | noise 5% | 24/256 | 9.4% [6.4%, 13.6%] | +20/−23 vs models/students/mpmc28_s0.pico | 0.76 (1) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw80 | noise 5% | 53/256 | 20.7% [16.2%, 26.1%] | +43/−17 vs models/students/mpmc28_s0.pico | 0.0011 (0.029) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw90 | noise 5% | 88/256 | 34.4% [28.8%, 40.4%] | +76/−15 vs models/students/mpmc28_s0.pico | 5.5e-11 (3e-09) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw95 | noise 5% | 123/256 | 48.0% [42.0%, 54.2%] | +105/−9 vs models/students/mpmc28_s0.pico | 6.8e-22 (4e-20) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw99 | noise 5% | 132/256 | 51.6% [45.5%, 57.6%] | +111/−6 vs models/students/mpmc28_s0.pico | 4e-26 (2.5e-24) |
+
+### eval_mpmc_public_test (split public_test, seeds 2600000..2602047)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| models/finalists/ascent_core28_5k.pico | clean | 1414/2048 | 69.0% [67.0%, 71.0%] | reference |  |
+| models/finalists/ascent_core28_5k.pico+asce_c548 | clean | 1414/2048 | 69.0% [67.0%, 71.0%] | +0/−0 vs models/finalists/ascent_core28_5k.pico | 1 (1) |
+| models/students/mpmc28_s0.pico | clean | 1228/2048 | 60.0% [57.8%, 62.1%] | +254/−440 vs models/finalists/ascent_core28_5k.pico | 1.6e-12 (3.7e-11) |
+| models/students/mpmc28_s0.pico+asce_c548 | clean | 1228/2048 | 60.0% [57.8%, 62.1%] | +254/−440 vs models/finalists/ascent_core28_5k.pico | 1.6e-12 (3.7e-11) |
+| models/students/mpmc28_s0.pico+mpmc99 | clean | 939/2048 | 45.8% [43.7%, 48.0%] | +170/−645 vs models/finalists/ascent_core28_5k.pico | 7.6e-66 (2.8e-64) |
+| models/students/mpmc28_s0.pico+mpmcw99 | clean | 1227/2048 | 59.9% [57.8%, 62.0%] | +255/−442 vs models/finalists/ascent_core28_5k.pico | 1.4e-12 (3.4e-11) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc99 | clean | 939/2048 | 45.8% [43.7%, 48.0%] | +170/−645 vs models/finalists/ascent_core28_5k.pico | 7.6e-66 (2.8e-64) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw99 | clean | 1227/2048 | 59.9% [57.8%, 62.0%] | +255/−442 vs models/finalists/ascent_core28_5k.pico | 1.4e-12 (3.4e-11) |
+| models/students/core28_v1_s1.pico | clean | 1404/2048 | 68.6% [66.5%, 70.5%] | +281/−291 vs models/finalists/ascent_core28_5k.pico | 0.71 (1) |
+| models/students/core28_v1_s1.pico+asce_c548 | clean | 1404/2048 | 68.6% [66.5%, 70.5%] | +281/−291 vs models/finalists/ascent_core28_5k.pico | 0.71 (1) |
+| models/students/mpmc28_s1.pico | clean | 1387/2048 | 67.7% [65.7%, 69.7%] | +285/−312 vs models/finalists/ascent_core28_5k.pico | 0.29 (1) |
+| models/students/mpmc28_s1.pico+asce_c548 | clean | 1387/2048 | 67.7% [65.7%, 69.7%] | +285/−312 vs models/finalists/ascent_core28_5k.pico | 0.29 (1) |
+| models/students/mpmc28_s1.pico+mpmc99 | clean | 1166/2048 | 56.9% [54.8%, 59.1%] | +222/−470 vs models/finalists/ascent_core28_5k.pico | 2.2e-21 (6.1e-20) |
+| models/students/mpmc28_s1.pico+mpmcw99 | clean | 1383/2048 | 67.5% [65.5%, 69.5%] | +284/−315 vs models/finalists/ascent_core28_5k.pico | 0.22 (1) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc99 | clean | 1166/2048 | 56.9% [54.8%, 59.1%] | +222/−470 vs models/finalists/ascent_core28_5k.pico | 2.2e-21 (6.1e-20) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw99 | clean | 1383/2048 | 67.5% [65.5%, 69.5%] | +284/−315 vs models/finalists/ascent_core28_5k.pico | 0.22 (1) |
+| models/students/core28_v1_s2.pico | clean | 1380/2048 | 67.4% [65.3%, 69.4%] | +263/−297 vs models/finalists/ascent_core28_5k.pico | 0.16 (1) |
+| models/students/core28_v1_s2.pico+asce_c548 | clean | 1380/2048 | 67.4% [65.3%, 69.4%] | +263/−297 vs models/finalists/ascent_core28_5k.pico | 0.16 (1) |
+| models/students/mpmc28_s2.pico | clean | 1378/2048 | 67.3% [65.2%, 69.3%] | +270/−306 vs models/finalists/ascent_core28_5k.pico | 0.14 (1) |
+| models/students/mpmc28_s2.pico+asce_c548 | clean | 1378/2048 | 67.3% [65.2%, 69.3%] | +270/−306 vs models/finalists/ascent_core28_5k.pico | 0.14 (1) |
+| models/students/mpmc28_s2.pico+mpmc99 | clean | 1058/2048 | 51.7% [49.5%, 53.8%] | +184/−540 vs models/finalists/ascent_core28_5k.pico | 2e-41 (6e-40) |
+| models/students/mpmc28_s2.pico+mpmcw99 | clean | 1357/2048 | 66.3% [64.2%, 68.3%] | +258/−315 vs models/finalists/ascent_core28_5k.pico | 0.019 (0.4) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc99 | clean | 1058/2048 | 51.7% [49.5%, 53.8%] | +184/−540 vs models/finalists/ascent_core28_5k.pico | 2e-41 (6e-40) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw99 | clean | 1357/2048 | 66.3% [64.2%, 68.3%] | +258/−315 vs models/finalists/ascent_core28_5k.pico | 0.019 (0.4) |
+| models/finalists/ascent_core28_5k.pico | noise 5% | 236/2048 | 11.5% [10.2%, 13.0%] | reference |  |
+| models/finalists/ascent_core28_5k.pico+asce_c548 | noise 5% | 1167/2048 | 57.0% [54.8%, 59.1%] | +975/−44 vs models/finalists/ascent_core28_5k.pico | 1.3e-229 (5.6e-228) |
+| models/students/mpmc28_s0.pico | noise 5% | 219/2048 | 10.7% [9.4%, 12.1%] | +132/−149 vs models/finalists/ascent_core28_5k.pico | 0.34 (1) |
+| models/students/mpmc28_s0.pico+asce_c548 | noise 5% | 993/2048 | 48.5% [46.3%, 50.7%] | +829/−72 vs models/finalists/ascent_core28_5k.pico | 6.3e-164 (2.5e-162) |
+| models/students/mpmc28_s0.pico+mpmc99 | noise 5% | 596/2048 | 29.1% [27.2%, 31.1%] | +473/−113 vs models/finalists/ascent_core28_5k.pico | 2.6e-53 (8.6e-52) |
+| models/students/mpmc28_s0.pico+mpmcw99 | noise 5% | 210/2048 | 10.3% [9.0%, 11.6%] | +119/−145 vs models/finalists/ascent_core28_5k.pico | 0.12 (1) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmc99 | noise 5% | 443/2048 | 21.6% [19.9%, 23.5%] | +343/−136 vs models/finalists/ascent_core28_5k.pico | 1.1e-21 (3.1e-20) |
+| models/students/mpmc28_s0.pico+asce_c548,mpmcw99 | noise 5% | 980/2048 | 47.9% [45.7%, 50.0%] | +819/−75 vs models/finalists/ascent_core28_5k.pico | 6.2e-159 (2.3e-157) |
+| models/students/core28_v1_s1.pico | noise 5% | 243/2048 | 11.9% [10.5%, 13.3%] | +139/−132 vs models/finalists/ascent_core28_5k.pico | 0.72 (1) |
+| models/students/core28_v1_s1.pico+asce_c548 | noise 5% | 1173/2048 | 57.3% [55.1%, 59.4%] | +996/−59 vs models/finalists/ascent_core28_5k.pico | 1.8e-220 (7.3e-219) |
+| models/students/mpmc28_s1.pico | noise 5% | 238/2048 | 11.6% [10.3%, 13.1%] | +123/−121 vs models/finalists/ascent_core28_5k.pico | 0.95 (1) |
+| models/students/mpmc28_s1.pico+asce_c548 | noise 5% | 1188/2048 | 58.0% [55.9%, 60.1%] | +1002/−50 vs models/finalists/ascent_core28_5k.pico | 5.5e-231 (2.5e-229) |
+| models/students/mpmc28_s1.pico+mpmc99 | noise 5% | 600/2048 | 29.3% [27.4%, 31.3%] | +462/−98 vs models/finalists/ascent_core28_5k.pico | 1.8e-57 (6.1e-56) |
+| models/students/mpmc28_s1.pico+mpmcw99 | noise 5% | 219/2048 | 10.7% [9.4%, 12.1%] | +119/−136 vs models/finalists/ascent_core28_5k.pico | 0.32 (1) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmc99 | noise 5% | 646/2048 | 31.5% [29.6%, 33.6%] | +530/−120 vs models/finalists/ascent_core28_5k.pico | 2.4e-62 (8.3e-61) |
+| models/students/mpmc28_s1.pico+asce_c548,mpmcw99 | noise 5% | 1182/2048 | 57.7% [55.6%, 59.8%] | +996/−50 vs models/finalists/ascent_core28_5k.pico | 2.6e-229 (1.1e-227) |
+| models/students/core28_v1_s2.pico | noise 5% | 247/2048 | 12.1% [10.7%, 13.5%] | +132/−121 vs models/finalists/ascent_core28_5k.pico | 0.53 (1) |
+| models/students/core28_v1_s2.pico+asce_c548 | noise 5% | 1162/2048 | 56.7% [54.6%, 58.9%] | +982/−56 vs models/finalists/ascent_core28_5k.pico | 1.8e-219 (7.2e-218) |
+| models/students/mpmc28_s2.pico | noise 5% | 270/2048 | 13.2% [11.8%, 14.7%] | +156/−122 vs models/finalists/ascent_core28_5k.pico | 0.048 (0.9) |
+| models/students/mpmc28_s2.pico+asce_c548 | noise 5% | 1168/2048 | 57.0% [54.9%, 59.2%] | +977/−45 vs models/finalists/ascent_core28_5k.pico | 3.9e-229 (1.6e-227) |
+| models/students/mpmc28_s2.pico+mpmc99 | noise 5% | 601/2048 | 29.3% [27.4%, 31.4%] | +486/−121 vs models/finalists/ascent_core28_5k.pico | 9.6e-53 (3.1e-51) |
+| models/students/mpmc28_s2.pico+mpmcw99 | noise 5% | 243/2048 | 11.9% [10.5%, 13.3%] | +137/−130 vs models/finalists/ascent_core28_5k.pico | 0.71 (1) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmc99 | noise 5% | 572/2048 | 27.9% [26.0%, 29.9%] | +449/−113 vs models/finalists/ascent_core28_5k.pico | 2.3e-48 (7.2e-47) |
+| models/students/mpmc28_s2.pico+asce_c548,mpmcw99 | noise 5% | 1177/2048 | 57.5% [55.3%, 59.6%] | +989/−48 vs models/finalists/ascent_core28_5k.pico | 2.2e-229 (9.6e-228) |
 
 ### eval_ood_big15 (split ood, seeds 2700000..2700511)
 
@@ -202,6 +436,112 @@
 | models/finalists/ascent_nano9_1k.pico+asce_c548 | noise 5% | 556/2048 | 27.1% [25.3%, 29.1%] | +445/−91 vs teacher | 5.6e-57 (1.1e-55) |
 | models/finalists/ascent_pico4_512.pico | noise 5% | 205/2048 | 10.0% [8.8%, 11.4%] | +136/−133 vs teacher | 0.9 (1) |
 | models/finalists/ascent_pico4_512.pico+asce_c548 | noise 5% | 430/2048 | 21.0% [19.3%, 22.8%] | +343/−115 vs teacher | 2.1e-27 (3.4e-26) |
+
+### eval_replicates_locked_final (split locked_final, seeds 3200000..3204095)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| models/students/plus52_v2i4_s1.pico | clean | 3124/4096 | 76.3% [74.9%, 77.5%] | reference |  |
+| models/students/plus52_v2i4_s1.pico+asce_c548 | clean | 3124/4096 | 76.3% [74.9%, 77.5%] | +0/−0 vs models/students/plus52_v2i4_s1.pico | 1 (1) |
+| models/students/plus52_v2i4_s2.pico | clean | 3140/4096 | 76.7% [75.3%, 77.9%] | +488/−472 vs models/students/plus52_v2i4_s1.pico | 0.63 (1) |
+| models/students/plus52_v2i4_s2.pico+asce_c548 | clean | 3140/4096 | 76.7% [75.3%, 77.9%] | +488/−472 vs models/students/plus52_v2i4_s1.pico | 0.63 (1) |
+| models/students/core28_v1_s1.pico | clean | 2821/4096 | 68.9% [67.4%, 70.3%] | +389/−692 vs models/students/plus52_v2i4_s1.pico | 2.3e-20 (3.7e-19) |
+| models/students/core28_v1_s1.pico+asce_c548 | clean | 2821/4096 | 68.9% [67.4%, 70.3%] | +389/−692 vs models/students/plus52_v2i4_s1.pico | 2.3e-20 (3.7e-19) |
+| models/students/core28_v1_s2.pico | clean | 2762/4096 | 67.4% [66.0%, 68.8%] | +374/−736 vs models/students/plus52_v2i4_s1.pico | 7.9e-28 (1.4e-26) |
+| models/students/core28_v1_s2.pico+asce_c548 | clean | 2762/4096 | 67.4% [66.0%, 68.8%] | +374/−736 vs models/students/plus52_v2i4_s1.pico | 7.9e-28 (1.4e-26) |
+| models/students/core28_v1_noise_s1.pico | clean | 2406/4096 | 58.7% [57.2%, 60.2%] | +338/−1056 vs models/students/plus52_v2i4_s1.pico | 3.7e-86 (8.1e-85) |
+| models/students/core28_v1_noise_s1.pico+asce_c548 | clean | 2406/4096 | 58.7% [57.2%, 60.2%] | +338/−1056 vs models/students/plus52_v2i4_s1.pico | 3.7e-86 (8.1e-85) |
+| models/students/core28_v1_noise_s2.pico | clean | 2548/4096 | 62.2% [60.7%, 63.7%] | +386/−962 vs models/students/plus52_v2i4_s1.pico | 5e-57 (1e-55) |
+| models/students/core28_v1_noise_s2.pico+asce_c548 | clean | 2548/4096 | 62.2% [60.7%, 63.7%] | +386/−962 vs models/students/plus52_v2i4_s1.pico | 5e-57 (1e-55) |
+| models/students/micro14_v1_s1.pico | clean | 2378/4096 | 58.1% [56.5%, 59.6%] | +329/−1075 vs models/students/plus52_v2i4_s1.pico | 1.6e-92 (3.8e-91) |
+| models/students/micro14_v1_s1.pico+asce_c548 | clean | 2378/4096 | 58.1% [56.5%, 59.6%] | +329/−1075 vs models/students/plus52_v2i4_s1.pico | 1.6e-92 (3.8e-91) |
+| models/students/micro14_v1_s2.pico | clean | 2162/4096 | 52.8% [51.3%, 54.3%] | +307/−1269 vs models/students/plus52_v2i4_s1.pico | 8.1e-139 (2.2e-137) |
+| models/students/micro14_v1_s2.pico+asce_c548 | clean | 2162/4096 | 52.8% [51.3%, 54.3%] | +307/−1269 vs models/students/plus52_v2i4_s1.pico | 8.1e-139 (2.2e-137) |
+| models/students/nano9_v2i3_s1.pico | clean | 1482/4096 | 36.2% [34.7%, 37.7%] | +182/−1824 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/nano9_v2i3_s1.pico+asce_c548 | clean | 1482/4096 | 36.2% [34.7%, 37.7%] | +182/−1824 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/nano9_v2i3_s2.pico | clean | 1684/4096 | 41.1% [39.6%, 42.6%] | +211/−1651 vs models/students/plus52_v2i4_s1.pico | 1.2e-276 (3.9e-275) |
+| models/students/nano9_v2i3_s2.pico+asce_c548 | clean | 1684/4096 | 41.1% [39.6%, 42.6%] | +211/−1651 vs models/students/plus52_v2i4_s1.pico | 1.2e-276 (3.9e-275) |
+| models/students/pico4_v2i3_s1.pico | clean | 549/4096 | 13.4% [12.4%, 14.5%] | +65/−2640 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/pico4_v2i3_s1.pico+asce_c548 | clean | 549/4096 | 13.4% [12.4%, 14.5%] | +65/−2640 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/pico4_v2i3_s2.pico | clean | 520/4096 | 12.7% [11.7%, 13.7%] | +53/−2657 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/pico4_v2i3_s2.pico+asce_c548 | clean | 520/4096 | 12.7% [11.7%, 13.7%] | +53/−2657 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/plus52_v2i4_s1.pico | noise 5% | 381/4096 | 9.3% [8.4%, 10.2%] | reference |  |
+| models/students/plus52_v2i4_s1.pico+asce_c548 | noise 5% | 2634/4096 | 64.3% [62.8%, 65.8%] | +2309/−56 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/plus52_v2i4_s2.pico | noise 5% | 426/4096 | 10.4% [9.5%, 11.4%] | +268/−223 vs models/students/plus52_v2i4_s1.pico | 0.047 (0.23) |
+| models/students/plus52_v2i4_s2.pico+asce_c548 | noise 5% | 2600/4096 | 63.5% [62.0%, 64.9%] | +2282/−63 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/core28_v1_s1.pico | noise 5% | 509/4096 | 12.4% [11.5%, 13.5%] | +343/−215 vs models/students/plus52_v2i4_s1.pico | 6.7e-08 (8.7e-07) |
+| models/students/core28_v1_s1.pico+asce_c548 | noise 5% | 2279/4096 | 55.6% [54.1%, 57.2%] | +1989/−91 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/core28_v1_s2.pico | noise 5% | 485/4096 | 11.8% [10.9%, 12.9%] | +309/−205 vs models/students/plus52_v2i4_s1.pico | 5.2e-06 (6.2e-05) |
+| models/students/core28_v1_s2.pico+asce_c548 | noise 5% | 2290/4096 | 55.9% [54.4%, 57.4%] | +1992/−83 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/core28_v1_noise_s1.pico | noise 5% | 1198/4096 | 29.2% [27.9%, 30.7%] | +993/−176 vs models/students/plus52_v2i4_s1.pico | 1.2e-138 (3.1e-137) |
+| models/students/core28_v1_noise_s1.pico+asce_c548 | noise 5% | 1748/4096 | 42.7% [41.2%, 44.2%] | +1489/−122 vs models/students/plus52_v2i4_s1.pico | 4.1e-299 (1.4e-297) |
+| models/students/core28_v1_noise_s2.pico | noise 5% | 1445/4096 | 35.3% [33.8%, 36.8%] | +1226/−162 vs models/students/plus52_v2i4_s1.pico | 1.8e-202 (5.3e-201) |
+| models/students/core28_v1_noise_s2.pico+asce_c548 | noise 5% | 1945/4096 | 47.5% [46.0%, 49.0%] | +1687/−123 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/micro14_v1_s1.pico | noise 5% | 446/4096 | 10.9% [10.0%, 11.9%] | +287/−222 vs models/students/plus52_v2i4_s1.pico | 0.0045 (0.041) |
+| models/students/micro14_v1_s1.pico+asce_c548 | noise 5% | 1881/4096 | 45.9% [44.4%, 47.5%] | +1617/−117 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/micro14_v1_s2.pico | noise 5% | 482/4096 | 11.8% [10.8%, 12.8%] | +322/−221 vs models/students/plus52_v2i4_s1.pico | 1.7e-05 (0.00019) |
+| models/students/micro14_v1_s2.pico+asce_c548 | noise 5% | 1713/4096 | 41.8% [40.3%, 43.3%] | +1463/−131 vs models/students/plus52_v2i4_s1.pico | 5.2e-285 (1.7e-283) |
+| models/students/nano9_v2i3_s1.pico | noise 5% | 415/4096 | 10.1% [9.2%, 11.1%] | +269/−235 vs models/students/plus52_v2i4_s1.pico | 0.14 (0.57) |
+| models/students/nano9_v2i3_s1.pico+asce_c548 | noise 5% | 1216/4096 | 29.7% [28.3%, 31.1%] | +999/−164 vs models/students/plus52_v2i4_s1.pico | 1.9e-146 (5.3e-145) |
+| models/students/nano9_v2i3_s2.pico | noise 5% | 434/4096 | 10.6% [9.7%, 11.6%] | +300/−247 vs models/students/plus52_v2i4_s1.pico | 0.026 (0.16) |
+| models/students/nano9_v2i3_s2.pico+asce_c548 | noise 5% | 1432/4096 | 35.0% [33.5%, 36.4%] | +1195/−144 vs models/students/plus52_v2i4_s1.pico | 2.1e-206 (6.3e-205) |
+| models/students/pico4_v2i3_s1.pico | noise 5% | 318/4096 | 7.8% [7.0%, 8.6%] | +219/−282 vs models/students/plus52_v2i4_s1.pico | 0.0056 (0.044) |
+| models/students/pico4_v2i3_s1.pico+asce_c548 | noise 5% | 482/4096 | 11.8% [10.8%, 12.8%] | +373/−272 vs models/students/plus52_v2i4_s1.pico | 8e-05 (0.0008) |
+| models/students/pico4_v2i3_s2.pico | noise 5% | 226/4096 | 5.5% [4.9%, 6.3%] | +151/−306 vs models/students/plus52_v2i4_s1.pico | 3.5e-13 (4.9e-12) |
+| models/students/pico4_v2i3_s2.pico+asce_c548 | noise 5% | 442/4096 | 10.8% [9.9%, 11.8%] | +325/−264 vs models/students/plus52_v2i4_s1.pico | 0.013 (0.094) |
+
+### eval_replicates_public_test (split public_test, seeds 2600000..2602047)
+
+| Agent | Condition | Wins / n | Success [95% Wilson] | vs reference (+gain/−loss) | McNemar p (Holm) |
+|---|---|---:|---|---|---|
+| models/students/plus52_v2i4_s1.pico | clean | 1579/2048 | 77.1% [75.2%, 78.9%] | reference |  |
+| models/students/plus52_v2i4_s1.pico+asce_c548 | clean | 1579/2048 | 77.1% [75.2%, 78.9%] | +0/−0 vs models/students/plus52_v2i4_s1.pico | 1 (1) |
+| models/students/plus52_v2i4_s2.pico | clean | 1532/2048 | 74.8% [72.9%, 76.6%] | +218/−265 vs models/students/plus52_v2i4_s1.pico | 0.036 (0.33) |
+| models/students/plus52_v2i4_s2.pico+asce_c548 | clean | 1532/2048 | 74.8% [72.9%, 76.6%] | +218/−265 vs models/students/plus52_v2i4_s1.pico | 0.036 (0.33) |
+| models/students/core28_v1_s1.pico | clean | 1404/2048 | 68.6% [66.5%, 70.5%] | +175/−350 vs models/students/plus52_v2i4_s1.pico | 1.8e-14 (2.9e-13) |
+| models/students/core28_v1_s1.pico+asce_c548 | clean | 1404/2048 | 68.6% [66.5%, 70.5%] | +175/−350 vs models/students/plus52_v2i4_s1.pico | 1.8e-14 (2.9e-13) |
+| models/students/core28_v1_s2.pico | clean | 1380/2048 | 67.4% [65.3%, 69.4%] | +156/−355 vs models/students/plus52_v2i4_s1.pico | 7.1e-19 (1.3e-17) |
+| models/students/core28_v1_s2.pico+asce_c548 | clean | 1380/2048 | 67.4% [65.3%, 69.4%] | +156/−355 vs models/students/plus52_v2i4_s1.pico | 7.1e-19 (1.3e-17) |
+| models/students/core28_v1_noise_s1.pico | clean | 1229/2048 | 60.0% [57.9%, 62.1%] | +182/−532 vs models/students/plus52_v2i4_s1.pico | 1.3e-40 (2.8e-39) |
+| models/students/core28_v1_noise_s1.pico+asce_c548 | clean | 1229/2048 | 60.0% [57.9%, 62.1%] | +182/−532 vs models/students/plus52_v2i4_s1.pico | 1.3e-40 (2.8e-39) |
+| models/students/core28_v1_noise_s2.pico | clean | 1274/2048 | 62.2% [60.1%, 64.3%] | +181/−486 vs models/students/plus52_v2i4_s1.pico | 4e-33 (8e-32) |
+| models/students/core28_v1_noise_s2.pico+asce_c548 | clean | 1274/2048 | 62.2% [60.1%, 64.3%] | +181/−486 vs models/students/plus52_v2i4_s1.pico | 4e-33 (8e-32) |
+| models/students/micro14_v1_s1.pico | clean | 1162/2048 | 56.7% [54.6%, 58.9%] | +152/−569 vs models/students/plus52_v2i4_s1.pico | 1.7e-57 (4e-56) |
+| models/students/micro14_v1_s1.pico+asce_c548 | clean | 1162/2048 | 56.7% [54.6%, 58.9%] | +152/−569 vs models/students/plus52_v2i4_s1.pico | 1.7e-57 (4e-56) |
+| models/students/micro14_v1_s2.pico | clean | 1076/2048 | 52.5% [50.4%, 54.7%] | +130/−633 vs models/students/plus52_v2i4_s1.pico | 3.7e-80 (1e-78) |
+| models/students/micro14_v1_s2.pico+asce_c548 | clean | 1076/2048 | 52.5% [50.4%, 54.7%] | +130/−633 vs models/students/plus52_v2i4_s1.pico | 3.7e-80 (1e-78) |
+| models/students/nano9_v2i3_s1.pico | clean | 748/2048 | 36.5% [34.5%, 38.6%] | +86/−917 vs models/students/plus52_v2i4_s1.pico | 3.2e-176 (1.2e-174) |
+| models/students/nano9_v2i3_s1.pico+asce_c548 | clean | 748/2048 | 36.5% [34.5%, 38.6%] | +86/−917 vs models/students/plus52_v2i4_s1.pico | 3.2e-176 (1.2e-174) |
+| models/students/nano9_v2i3_s2.pico | clean | 893/2048 | 43.6% [41.5%, 45.8%] | +108/−794 vs models/students/plus52_v2i4_s1.pico | 9.5e-130 (3e-128) |
+| models/students/nano9_v2i3_s2.pico+asce_c548 | clean | 893/2048 | 43.6% [41.5%, 45.8%] | +108/−794 vs models/students/plus52_v2i4_s1.pico | 9.5e-130 (3e-128) |
+| models/students/pico4_v2i3_s1.pico | clean | 269/2048 | 13.1% [11.7%, 14.7%] | +24/−1334 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/pico4_v2i3_s1.pico+asce_c548 | clean | 269/2048 | 13.1% [11.7%, 14.7%] | +24/−1334 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/pico4_v2i3_s2.pico | clean | 255/2048 | 12.5% [11.1%, 14.0%] | +24/−1348 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/pico4_v2i3_s2.pico+asce_c548 | clean | 255/2048 | 12.5% [11.1%, 14.0%] | +24/−1348 vs models/students/plus52_v2i4_s1.pico | 0 (0) |
+| models/students/plus52_v2i4_s1.pico | noise 5% | 200/2048 | 9.8% [8.6%, 11.1%] | reference |  |
+| models/students/plus52_v2i4_s1.pico+asce_c548 | noise 5% | 1309/2048 | 63.9% [61.8%, 66.0%] | +1141/−32 vs models/students/plus52_v2i4_s1.pico | 6.6e-291 (2.7e-289) |
+| models/students/plus52_v2i4_s2.pico | noise 5% | 210/2048 | 10.3% [9.0%, 11.6%] | +125/−115 vs models/students/plus52_v2i4_s1.pico | 0.56 (1) |
+| models/students/plus52_v2i4_s2.pico+asce_c548 | noise 5% | 1326/2048 | 64.7% [62.7%, 66.8%] | +1151/−25 vs models/students/plus52_v2i4_s1.pico | 5.7e-303 (2.4e-301) |
+| models/students/core28_v1_s1.pico | noise 5% | 243/2048 | 11.9% [10.5%, 13.3%] | +145/−102 vs models/students/plus52_v2i4_s1.pico | 0.0074 (0.081) |
+| models/students/core28_v1_s1.pico+asce_c548 | noise 5% | 1173/2048 | 57.3% [55.1%, 59.4%] | +1021/−48 vs models/students/plus52_v2i4_s1.pico | 2.3e-238 (9e-237) |
+| models/students/core28_v1_s2.pico | noise 5% | 247/2048 | 12.1% [10.7%, 13.5%] | +148/−101 vs models/students/plus52_v2i4_s1.pico | 0.0035 (0.042) |
+| models/students/core28_v1_s2.pico+asce_c548 | noise 5% | 1162/2048 | 56.7% [54.6%, 58.9%] | +1013/−51 vs models/students/plus52_v2i4_s1.pico | 4.8e-233 (1.9e-231) |
+| models/students/core28_v1_noise_s1.pico | noise 5% | 598/2048 | 29.2% [27.3%, 31.2%] | +474/−76 vs models/students/plus52_v2i4_s1.pico | 2.8e-71 (7.2e-70) |
+| models/students/core28_v1_noise_s1.pico+asce_c548 | noise 5% | 886/2048 | 43.3% [41.1%, 45.4%] | +758/−72 vs models/students/plus52_v2i4_s1.pico | 3.2e-145 (1e-143) |
+| models/students/core28_v1_noise_s2.pico | noise 5% | 709/2048 | 34.6% [32.6%, 36.7%] | +594/−85 vs models/students/plus52_v2i4_s1.pico | 7e-95 (2e-93) |
+| models/students/core28_v1_noise_s2.pico+asce_c548 | noise 5% | 985/2048 | 48.1% [45.9%, 50.3%] | +841/−56 vs models/students/plus52_v2i4_s1.pico | 1.1e-180 (4.3e-179) |
+| models/students/micro14_v1_s1.pico | noise 5% | 227/2048 | 11.1% [9.8%, 12.5%] | +141/−114 vs models/students/plus52_v2i4_s1.pico | 0.1 (0.72) |
+| models/students/micro14_v1_s1.pico+asce_c548 | noise 5% | 915/2048 | 44.7% [42.5%, 46.8%] | +783/−68 vs models/students/plus52_v2i4_s1.pico | 6.5e-155 (2.3e-153) |
+| models/students/micro14_v1_s2.pico | noise 5% | 237/2048 | 11.6% [10.3%, 13.0%] | +153/−116 vs models/students/plus52_v2i4_s1.pico | 0.028 (0.28) |
+| models/students/micro14_v1_s2.pico+asce_c548 | noise 5% | 891/2048 | 43.5% [41.4%, 45.7%] | +759/−68 vs models/students/plus52_v2i4_s1.pico | 1.4e-148 (4.9e-147) |
+| models/students/nano9_v2i3_s1.pico | noise 5% | 195/2048 | 9.5% [8.3%, 10.9%] | +115/−120 vs models/students/plus52_v2i4_s1.pico | 0.79 (1) |
+| models/students/nano9_v2i3_s1.pico+asce_c548 | noise 5% | 584/2048 | 28.5% [26.6%, 30.5%] | +469/−85 vs models/students/plus52_v2i4_s1.pico | 2.6e-65 (6.5e-64) |
+| models/students/nano9_v2i3_s2.pico | noise 5% | 209/2048 | 10.2% [9.0%, 11.6%] | +140/−131 vs models/students/plus52_v2i4_s1.pico | 0.63 (1) |
+| models/students/nano9_v2i3_s2.pico+asce_c548 | noise 5% | 713/2048 | 34.8% [32.8%, 36.9%] | +578/−65 vs models/students/plus52_v2i4_s1.pico | 9e-104 (2.7e-102) |
+| models/students/pico4_v2i3_s1.pico | noise 5% | 144/2048 | 7.0% [6.0%, 8.2%] | +82/−138 vs models/students/plus52_v2i4_s1.pico | 0.00019 (0.0025) |
+| models/students/pico4_v2i3_s1.pico+asce_c548 | noise 5% | 230/2048 | 11.2% [9.9%, 12.7%] | +180/−150 vs models/students/plus52_v2i4_s1.pico | 0.11 (0.72) |
+| models/students/pico4_v2i3_s2.pico | noise 5% | 125/2048 | 6.1% [5.1%, 7.2%] | +80/−155 vs models/students/plus52_v2i4_s1.pico | 1.1e-06 (1.6e-05) |
+| models/students/pico4_v2i3_s2.pico+asce_c548 | noise 5% | 215/2048 | 10.5% [9.2%, 11.9%] | +162/−147 vs models/students/plus52_v2i4_s1.pico | 0.43 (1) |
 
 ### eval_validation_selection (split validation, seeds 1500000..1500511)
 

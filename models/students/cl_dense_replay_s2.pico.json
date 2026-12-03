@@ -1,0 +1,94 @@
+{
+ "bytes": 4888,
+ "sha256": "3eefb2e97179907c74a5958a40a44a44ca1492f3f3738c4b9e1ce446b856557c",
+ "best_round": 0,
+ "history": [
+  {
+   "round": 0,
+   "dev_clean": 0.63671875,
+   "dev_noise": 0.107421875,
+   "score": 0.63671875,
+   "bytes": 4888,
+   "qat": true,
+   "t": 77.88261604309082
+  },
+  {
+   "round": 1,
+   "dev_clean": 0.59375,
+   "dev_noise": 0.103515625,
+   "score": 0.59375,
+   "bytes": 4888,
+   "qat": true,
+   "t": 124.30568265914917
+  },
+  {
+   "round": 2,
+   "dev_clean": 0.591796875,
+   "dev_noise": 0.111328125,
+   "score": 0.591796875,
+   "bytes": 4888,
+   "qat": true,
+   "t": 180.42731165885925
+  },
+  {
+   "round": 3,
+   "dev_clean": 0.59375,
+   "dev_noise": 0.09375,
+   "score": 0.59375,
+   "bytes": 4888,
+   "qat": true,
+   "t": 238.6521110534668
+  }
+ ],
+ "config": {
+  "hidden": 28,
+  "format": "v1",
+  "bits": {
+   "w_ih": 4,
+   "w_hh": 4,
+   "head_w": 4,
+   "b_ih": 16,
+   "b_hh": 16,
+   "head_b": 16
+  },
+  "budget_bytes": 5000,
+  "init": "causal_ridge",
+  "init_rank": "causal_logit",
+  "label": "expert",
+  "w_ce": 1.0,
+  "w_kd": 0.5,
+  "kd_T": 2.0,
+  "rounds": 4,
+  "episodes_per_round": 512,
+  "beta0": 1.0,
+  "beta_decay": 0.5,
+  "train_noise": [
+   0.0
+  ],
+  "epochs": 6,
+  "lr": 0.003,
+  "batch": 64,
+  "qat_from_round": 0,
+  "dev_n": 256,
+  "dev_noise": 0.05,
+  "dev_metric_weights": {
+   "clean": 1.0,
+   "noise": 0.0
+  },
+  "max_dataset_episodes": 8000,
+  "qat": true,
+  "variant": "dense",
+  "init_from": "models/finalists/ascent_core28_5k.pico",
+  "w_pred": 0.0,
+  "ewc_lambda": 0.0,
+  "ewc_variant": "default",
+  "replay_frac": 0.25,
+  "dev_variants": [
+   "default",
+   "dense"
+  ]
+ },
+ "train_seed": 2,
+ "wall_s": 238.6521110534668,
+ "params": 7256
+}
