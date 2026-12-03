@@ -55,6 +55,8 @@ agent = GRUAgent.from_file("finalists/ascent_core28_5k.pico")
 agent.reset(1); action = agent.step(obs[None, :])   # obs: (55,) float32 in {0,1}
 ```
 
+Browser: download `lab/index.html` and open it locally. It is a single file, works offline, and runs every finalist with the sensory gates.
+
 C99: build `runtimes/c99` (`python -m ascent.runtime.build`), then `ascent_cli info|run|bench|sizes|selftest <model>`.
 
 ## Intended use and limits

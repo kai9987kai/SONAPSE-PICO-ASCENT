@@ -56,6 +56,10 @@ def build():
         dst = os.path.join(md, os.path.relpath(p, os.path.join(R, "models")))
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(p, dst)
+    lab = os.path.join(R, "web", "index.html")  # single-file browser lab: teacher (MIT) + finalists only
+    if os.path.exists(lab):
+        os.makedirs(os.path.join(md, "lab"), exist_ok=True)
+        shutil.copy2(lab, os.path.join(md, "lab", "index.html"))
     for f, dst in (("HF_DATASET_CARD.md", ds), ("HF_MODEL_CARD.md", md)):
         src = os.path.join(R, "docs", f)
         if os.path.exists(src):
